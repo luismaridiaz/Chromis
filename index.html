@@ -1163,7 +1163,10 @@
         </div>
       </div>
       <p class="muted" style="font-size:0.72rem;margin-top:4px">Sombras, delineado, contorno e iluminador son nuevos — usan zonas del mapa facial que no he podido comprobar con cámara real (solo con datos de prueba). Si ves alguno mal colocado, dímelo.</p>
-      <div class="swatch-row" id="arSwatches"></div>
+      <div id="arSwatchesWrap">
+        <div class="swatch-row" id="arSwatches"></div>
+      </div>
+      <p id="arNoSwatchNote" class="muted hidden" style="font-size:0.78rem;margin-top:6px">Contorno e iluminador usan un tono fijo (sombreado real, no una elección de color) — por eso no hay paleta que elegir aquí.</p>
 
       <div class="card" style="padding-top:14px;margin-top:10px">
         <div class="stat-row" style="border:none;padding:6px 0">
@@ -5246,6 +5249,18 @@
     // ========================================================
     let arFaceMesh = null, arCameraUtil = null, arStream = null, arTool = 'lips';
     const AR_COLORS = ['#c9526e', '#d4788f', '#a83a4a', '#e8a0b0', '#8a3f52', '#c97a4a'];
+    // Antes, la misma paleta pensada para labios (tonos rosa/vino) se
+    // mostraba también en Cejas, Sombras y Delineado, sin relación con
+    // esos colores reales. Cada herramienta tiene ahora su propia
+    // paleta — y Contorno/Iluminador, que usan un tono fijo interno
+    // (no una elección de color), directamente no muestran paleta.
+    const AR_PALETTES = {
+      lips: AR_COLORS,
+      blush: ['#e8927a', '#e39aa0', '#dba39a', '#e8836a', '#c98a92', '#f0a898'],
+      brow: ['#7a5233', '#4a2f1e', '#b08858', '#5c4a3a', '#8a5a34', '#2a1f18'],
+      eyeshadow: ['#8a6a52', '#a68868', '#6b5b9e', '#8a5a3a', '#d4b896', '#4a3a30'],
+      eyeliner: ['#0a0a0a', '#3a2818', '#1a1a2e', '#4a2a20', '#2a1f18', '#3a1530']
+    };
     let arColor = AR_COLORS[0];
     // Fase 3: intensidad ajustable, modo solo-preview (real: suprime el
     // efecto sin desactivar la detección) y color tomado del catálogo.
@@ -5362,11 +5377,25 @@
 
     function buildArSwatches() {
       const row = document.getElementById('arSwatches');
-      if (!row || row.dataset.filled) return;
-      row.innerHTML = AR_COLORS.map((c, i) =>
-        `<span class="color-swatch ${i===0?'sel':''}" style="background:${c}" onclick="pickArColor('${c}', this)"></span>`
+      const wrap = document.getElementById('arSwatchesWrap');
+      const note = document.getElementById('arNoSwatchNote');
+      if (!row) return;
+      const palette = AR_PALETTES[arTool];
+      if (!palette) {
+        row.innerHTML = '';
+        if (wrap) wrap.classList.add('hidden');
+        if (note) note.classList.remove('hidden');
+        return;
+      }
+      if (wrap) wrap.classList.remove('hidden');
+      if (note) note.classList.add('hidden');
+      // Solo se reinicia el color si el actual no pertenece a esta
+      // paleta (cambiaste de herramienta de verdad) — así recalibrar
+      // la cámara no te borra el tono que ya habías elegido.
+      if (!palette.includes(arColor)) arColor = palette[0];
+      row.innerHTML = palette.map((c) =>
+        `<span class="color-swatch ${c===arColor?'sel':''}" style="background:${c}" onclick="pickArColor('${c}', this)"></span>`
       ).join('');
-      row.dataset.filled = '1';
     }
     function pickArColor(c, el) {
       arColor = c;
@@ -5383,6 +5412,7 @@
       // labios/colorete/sombras no hacía nada, así que se oculta.
       const thicknessControl = document.getElementById('thickness-control');
       if (thicknessControl) thicknessControl.classList.toggle('hidden', !['brow', 'eyeliner', 'contour', 'highlight'].includes(tool));
+      buildArSwatches();
       redrawArPhotoIfNeeded();
     }
 
