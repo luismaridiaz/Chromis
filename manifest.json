@@ -1,0 +1,25 @@
+{
+  "name": "CHROMIS V3 - Laboratorio de Belleza Portátil",
+  "short_name": "CHROMIS V3",
+  "description": "V3: Fitzpatrick por colorimetría ITA, subtono, rutinas, AR con MediaPipe Face Mesh, maniquí 2D y catálogo real de 328 productos (8 categorías) con ranking ΔE00. Offline-first (AR requiere conexión la primera vez).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF6EE",
+  "theme_color": "#7A2333",
+  "orientation": "portrait",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%23FBF6EE' width='192' height='192'/%3E%3Ctext x='96' y='122' font-size='84' font-family='Georgia,serif' text-anchor='middle' fill='%237A2333'%3EC%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect fill='%23FBF6EE' width='512' height='512'/%3E%3Ctext x='256' y='325' font-size='224' font-family='Georgia,serif' text-anchor='middle' fill='%237A2333'%3EC%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
