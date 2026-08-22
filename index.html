@@ -642,6 +642,8 @@
         </div>
       </div>
 
+      <button class="btn mb-1" onclick="showScreen('consultant'); setTimeout(() => { addChatMessage(buildLookOfTheDay('dia', true), 'bot'); }, 200);">✨ Look del día</button>
+
       <div class="card">
         <span class="eyebrow">Sugerida para hoy</span>
         <h3>Rutina rápida</h3>
@@ -1075,6 +1077,7 @@
         <span class="eyebrow">04 · Aplicación</span>
         <h3>Checklist de corrección de color</h3>
         <p class="muted" style="font-size:0.82rem;margin-bottom:12px">Aplica la teoría. Marca cada paso cuando lo entiendas o lo practiques.</p>
+        <button class="btn btn-secondary mb-2" onclick="showScreen('color-theory')">Ver teoría ampliada (subtono, corrección, luz, fototipo)</button>
         <div id="colorChecklist">
           <label class="checklist-item"><input type="checkbox"> Identificar subtono (venas, joyas, reacción al sol)</label>
           <label class="checklist-item"><input type="checkbox"> Elegir corrector complementario (verde → rojez, salmón → ojeras azuladas)</label>
@@ -1088,6 +1091,214 @@
       </div>
     </section>
 
+    <section id="screen-color-theory" class="screen">
+      <button class="btn-ghost" style="padding-left:0" onclick="showScreen('color')">← Laboratorio de color</button>
+      <span class="eyebrow">Teoría del color aplicada</span>
+      <h2>Subtono, corrección y luz</h2>
+      <p class="muted mb-2">De la rueda al producto: cómo se traduce la teoría en decisiones reales de maquillaje.</p>
+
+      <div class="card">
+        <span class="eyebrow">01 · Subtono</span>
+        <h3 style="margin-top:6px;">Cómo leer tu subtono</h3>
+        <p class="muted" style="font-size:0.84rem; margin-bottom:12px;">
+          El subtono es la temperatura de base de tu piel (frío, cálido, neutro u oliva). No es lo mismo que la profundidad (clara/media/profunda).
+        </p>
+        <ul style="margin:0 0 12px 18px; font-size:0.84rem; color:var(--ink-soft); line-height:1.6;">
+          <li><strong>Frío</strong> — venas más azuladas, plata favorece, se quema fácil al sol.</li>
+          <li><strong>Cálido</strong> — venas verdosas, oro favorece, broncea con más facilidad.</li>
+          <li><strong>Neutro</strong> — mezcla; tanto plata como oro quedan bien.</li>
+          <li><strong>Oliva</strong> — base verdosa/grisácea; los beiges rosados suelen fallar.</li>
+        </ul>
+        <p class="muted" style="font-size:0.82rem; font-style:italic;">
+          Error frecuente: elegir base solo por profundidad e ignorar el subtono. Dos "beige medio" pueden ser NC (cálido) y NW (frío), y uno de los dos ensuciará.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">02 · Corrección</span>
+        <h3 style="margin-top:6px;">Correctores por problema de color</h3>
+        <p class="muted" style="font-size:0.84rem; margin-bottom:12px;">
+          Se corrige con el color opuesto (complementario) <em>antes</em> de la base, solo donde hace falta.
+        </p>
+        <div style="font-size:0.84rem; color:var(--ink-soft); line-height:1.65;">
+          <p style="margin-bottom:8px;"><strong style="color:var(--ink);">Verde</strong> → rojeces, rosácea, granitos rojos.</p>
+          <p style="margin-bottom:8px;"><strong style="color:var(--ink);">Salmón / melocotón</strong> → ojeras azuladas o moradas.</p>
+          <p style="margin-bottom:8px;"><strong style="color:var(--ink);">Naranja / coral</strong> → ojeras muy oscuras o grisáceas en pieles medias-profundas.</p>
+          <p style="margin-bottom:8px;"><strong style="color:var(--ink);">Lavanda</strong> → tono sallow / amarillento apagado.</p>
+          <p style="margin-bottom:0;"><strong style="color:var(--ink);">Amarillo</strong> → moretones violáceos o exceso de azul.</p>
+        </div>
+        <button class="btn btn-secondary mt-2" onclick="showScreen('corrector-lab')">Ir al simulador de correctores</button>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">03 · Luz</span>
+        <h3 style="margin-top:6px;">Por qué falla el tono "perfecto"</h3>
+        <p class="muted" style="font-size:0.84rem; line-height:1.6;">
+          El mismo color puede verse distinto bajo luz de tienda, LED de casa o sol (metamerismo). Por eso el ranking ΔE00 del catálogo es <strong>orientativo</strong>: ayuda a ordenar, no garantiza el match final.
+        </p>
+        <p class="muted" style="font-size:0.84rem; margin-top:10px; line-height:1.6;">
+          Consejo: valida base y labial cerca de una ventana y, si puedes, con luz neutra (~4000–5000 K).
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">04 · Fototipo</span>
+        <h3 style="margin-top:6px;">Qué implica tu ITA° en el maquillaje</h3>
+        <ul style="margin:0 0 0 18px; font-size:0.84rem; color:var(--ink-soft); line-height:1.65;">
+          <li><strong>Fototipos I–II</strong> — iluminadores perlados/champagne; contorno suave, nunca naranja.</li>
+          <li><strong>Fototipos III–IV</strong> — oro suave, melocotón, bronces medios; labiales con algo de calidez o berry.</li>
+          <li><strong>Fototipos V–VI</strong> — evitar iluminador blanco-gris (ensucia); mejor gold, bronze, cobre. Contorno profundo y frío-neutro.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">05 · Tu subtono</span>
+        <h3 style="margin-top:6px;">Recomendación según tu perfil</h3>
+        <div id="undertoneResult"></div>
+        <div id="undertoneRecs" class="mt-1"></div>
+        <button class="btn btn-secondary mt-2" onclick="toggleSubtoneRetake()">Rehacer diagnóstico de subtono</button>
+
+        <div id="subtoneRetakeBox" class="hidden mt-2">
+          <div class="mb-1" style="font-size:0.8rem; color:var(--ink-soft);" id="subtoneRetakeLabel">Pregunta 1 de 5</div>
+          <p style="font-weight:600; margin-bottom:10px;" id="subtoneRetakeQText">—</p>
+          <div id="subtoneRetakeOptions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SIMULADOR DE CORRECTORES
+         ============================================================ -->
+    <section id="screen-corrector-lab" class="screen">
+      <button class="btn-ghost" style="padding-left:0" onclick="showScreen('color-theory')">← Teoría del color</button>
+      <h2>Simulador de correctores</h2>
+      <p class="muted mb-2">Elige la zona y el problema de color. Te sugerimos el corrector complementario y cómo aplicarlo.</p>
+
+      <div class="card">
+        <span class="eyebrow">01 · Zona</span>
+        <h3 style="margin-top:6px;">¿Dónde está el problema?</h3>
+        <div id="correctorZones" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+          <button type="button" class="btn btn-secondary" style="width:auto; padding:10px 14px; font-size:0.8rem;" onclick="selectCorrectorZone('ojeras')">Ojeras</button>
+          <button type="button" class="btn btn-secondary" style="width:auto; padding:10px 14px; font-size:0.8rem;" onclick="selectCorrectorZone('rojeces')">Rojeces / granitos</button>
+          <button type="button" class="btn btn-secondary" style="width:auto; padding:10px 14px; font-size:0.8rem;" onclick="selectCorrectorZone('sallow')">Tono apagado / sallow</button>
+          <button type="button" class="btn btn-secondary" style="width:auto; padding:10px 14px; font-size:0.8rem;" onclick="selectCorrectorZone('moretones')">Moretones / violáceo</button>
+          <button type="button" class="btn btn-secondary" style="width:auto; padding:10px 14px; font-size:0.8rem;" onclick="selectCorrectorZone('hiperpigmentacion')">Hiperpigmentación</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="correctorProblemCard">
+        <span class="eyebrow">02 · Color que ves</span>
+        <h3 style="margin-top:6px;" id="correctorProblemTitle">¿Qué tono predomina?</h3>
+        <div id="correctorProblems" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card hidden" id="correctorResultCard">
+        <span class="eyebrow">03 · Corrector sugerido</span>
+        <h3 style="margin-top:6px;" id="correctorResultTitle">—</h3>
+        <div style="display:flex; gap:14px; align-items:center; margin:14px 0;">
+          <div id="correctorSwatch" style="width:52px; height:52px; border-radius:2px; border:1px solid var(--ink); flex-shrink:0;"></div>
+          <div>
+            <div class="stat-row" style="border:none; padding:2px 0;">
+              <span class="stat-label">Color corrector</span>
+              <span class="stat-value" id="correctorColorName" style="font-size:0.95rem;">—</span>
+            </div>
+            <div class="stat-row" style="border:none; padding:2px 0;">
+              <span class="stat-label">Por qué</span>
+              <span class="stat-value" id="correctorWhy" style="font-size:0.82rem; font-family:Inter,sans-serif; font-weight:500;">—</span>
+            </div>
+          </div>
+        </div>
+        <p class="muted" id="correctorHow" style="font-size:0.84rem; line-height:1.55;"></p>
+        <div class="disclaimer" style="margin-top:12px;">
+          <strong>Importante</strong><br>
+          Poca cantidad, solo en la zona, difuminar bien y sellar con base o polvo. El corrector no sustituye el tratamiento de la piel.
+        </div>
+        <button class="btn btn-secondary mt-2" onclick="resetCorrectorLab()">Elegir otra zona</button>
+      </div>
+
+      <button class="btn mt-2" onclick="showScreen('corrector-technique')">Ver técnica de aplicación</button>
+    </section>
+
+    <!-- ============================================================
+         TÉCNICA DE APLICACIÓN DE CORRECTORES
+         ============================================================ -->
+    <section id="screen-corrector-technique" class="screen">
+      <button class="btn-ghost" style="padding-left:0" onclick="showScreen('corrector-lab')">← Simulador</button>
+      <h2>Técnica de correctores</h2>
+      <p class="muted mb-2">Orden, cantidad y difuminado: lo que más determina el resultado.</p>
+
+      <div class="card">
+        <span class="eyebrow">01 · Orden</span>
+        <h3 style="margin-top:6px;">Secuencia correcta</h3>
+        <ol style="margin:10px 0 0 18px; font-size:0.88rem; color:var(--ink-soft); line-height:1.7;">
+          <li><strong style="color:var(--ink);">Prep</strong> — hidratación absorbida (piel no grasa al tacto).</li>
+          <li><strong style="color:var(--ink);">Corrector de color</strong> — solo en la zona a neutralizar.</li>
+          <li><strong style="color:var(--ink);">Corrector tono piel / base</strong> — iguala y cubre encima.</li>
+          <li><strong style="color:var(--ink);">Sellar</strong> — polvo fino o setting spray, según acabado.</li>
+        </ol>
+        <div class="disclaimer" style="margin-top:12px;">
+          <strong>Nota</strong><br>
+          El corrector de color va <em>antes</em> de la base. Si lo pones encima, suele verse sucio o grueso.
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">02 · Cantidad</span>
+        <h3 style="margin-top:6px;">Menos de lo que crees</h3>
+        <p class="muted" style="font-size:0.86rem; line-height:1.55;">
+          Empieza con un punto del tamaño de un grano de arroz (ojeras) o un toque mínimo (granito). Es más fácil construir que quitar producto ya oxidado o marcado en líneas.
+        </p>
+        <ul style="margin:10px 0 0 18px; font-size:0.84rem; color:var(--ink-soft); line-height:1.65;">
+          <li><strong>Ojeras</strong> — 2–3 puntos pequeños, no una franja gruesa.</li>
+          <li><strong>Rojeces</strong> — capa velo; si se ve verde, sobra.</li>
+          <li><strong>Punto local</strong> — un toque, esperar 5–10 s, cubrir.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">03 · Herramienta</span>
+        <h3 style="margin-top:6px;">Qué usar según zona</h3>
+        <div style="font-size:0.86rem; color:var(--ink-soft); line-height:1.65;">
+          <p style="margin-bottom:8px;"><strong style="color:var(--ink);">Dedo limpio (calor)</strong> — ojeras y productos cremosos; ayuda a fundir.</p>
+          <p style="margin-bottom:8px;"><strong style="color:var(--ink);">Pincel pequeño denso</strong> — precisión en granitos o comisuras.</p>
+          <p style="margin-bottom:8px;"><strong style="color:var(--ink);">Beauty sponge húmeda</strong> — difuminar bordes sin levantar la capa de debajo.</p>
+          <p style="margin-bottom:0;"><strong style="color:var(--ink);">Pincel flat synth</strong> — correctores líquidos de alta cobertura, a toques.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">04 · Errores frecuentes</span>
+        <h3 style="margin-top:6px;">Qué evitar</h3>
+        <ul style="margin:8px 0 0 18px; font-size:0.84rem; color:var(--ink-soft); line-height:1.65;">
+          <li>Usar corrector de color en todo el rostro.</li>
+          <li>Elegir salmón demasiado claro en piel profunda (se ve ceniza).</li>
+          <li>No sellar en párpado inferior: se cuartea.</li>
+          <li>Arrastrar el producto sobre piel seca o texturizada.</li>
+          <li>Corregir hiperpigmentación solo con verde o lila.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">05 · Práctica</span>
+        <h3 style="margin-top:6px;">Checklist de aplicación</h3>
+        <div id="correctorTechChecklist">
+          <label class="checklist-item"><input type="checkbox"> Piel preparada (hidratación absorbida)</label>
+          <label class="checklist-item"><input type="checkbox"> Identificado el color a neutralizar</label>
+          <label class="checklist-item"><input type="checkbox"> Corrector de color solo en la zona</label>
+          <label class="checklist-item"><input type="checkbox"> Cantidad mínima; construir si hace falta</label>
+          <label class="checklist-item"><input type="checkbox"> Bordes difuminados (sin línea)</label>
+          <label class="checklist-item"><input type="checkbox"> Capa de tono piel / base encima</label>
+          <label class="checklist-item"><input type="checkbox"> Sellado (polvo o spray)</label>
+          <label class="checklist-item"><input type="checkbox"> Revisado a luz natural</label>
+        </div>
+        <div id="correctorTechStatus" style="margin-top:12px; font-size:0.85rem; color:var(--ink-soft);">0 de 8 pasos</div>
+      </div>
+
+      <div class="flex" style="gap:10px; margin-top:8px;">
+        <button class="btn flex-1" onclick="showScreen('corrector-lab')">Ir al simulador</button>
+        <button class="btn btn-secondary flex-1" onclick="showScreen('color-theory')">Teoría del color</button>
+      </div>
+    </section>
     <section id="screen-face" class="screen">
       <button class="btn-ghost" style="padding-left:0" onclick="showScreen('learn')">← Aprender</button>
       <span class="eyebrow">Anatomía del rostro</span>
@@ -1849,7 +2060,7 @@
     // Pantallas hijas de "Aprender" y de "Perfil": no tienen botón
     // propio en el nav inferior, pero deben mantener resaltada la
     // pestaña padre para no perder la orientación.
-    const LEARN_CHILD_SCREENS = ['routines', 'player', 'lesson', 'practice', 'glossary', 'mannequin', 'color', 'face'];
+    const LEARN_CHILD_SCREENS = ['routines', 'player', 'lesson', 'practice', 'glossary', 'mannequin', 'color', 'face', 'color-theory', 'corrector-lab', 'corrector-technique'];
     const PROFILE_CHILD_SCREENS = ['history', 'kit', 'consultant'];
 
     function showScreen(id) {
@@ -1865,6 +2076,9 @@
         if (isActive) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       });
       if (id === 'color') { drawColorWheel(); updateLabExplorer(); resetBlendAnimation(); setupColorChecklist(); }
+      if (id === 'color-theory') renderUndertoneResult();
+      if (id === 'corrector-lab') resetCorrectorLab();
+      if (id === 'corrector-technique') setupCorrectorTechChecklist();
       if (id === 'face') renderFaceMap();
       if (id === 'history') renderHistory();
       if (id === 'routines') renderRoutineList();
@@ -2854,6 +3068,234 @@
       }
     }
 
+    const UNDERTONE_RESULTS = {
+      frio: {
+        title: 'Subtono frío',
+        desc: 'Tu base de color tira a rosado/azulado. Suelen favorecerte los tonos con base rosa, berry o rojo azulado. Las bases NW (MAC) o equivalentes fríos suelen encajar mejor.',
+        family: 'Fríos / rosados',
+        avoid: 'Beiges muy dorados o naranjas'
+      },
+      calido: {
+        title: 'Subtono cálido',
+        desc: 'Tu base de color tira a dorado/melocotón. Te suelen favorecer corales, terracotas y rojos con base naranja. Bases NC o equivalentes cálidos suelen ser más naturales.',
+        family: 'Cálidos / dorados',
+        avoid: 'Rosados muy fríos o fucsias azulados'
+      },
+      neutro: {
+        title: 'Subtono neutro',
+        desc: 'Tienes margen en frío y cálido. Puedes usar ambas familias; el match fino lo marca la profundidad y la luz. Prueba siempre a la luz del día.',
+        family: 'Neutros flexibles',
+        avoid: 'Extremos muy naranja o muy azul sin probar'
+      },
+      oliva: {
+        title: 'Subtono oliva',
+        desc: 'Hay una base verdosa/grisácea. Los beiges rosados suelen fallar. Busca bases neutro-cálidas y labiales brick/plum que no tiren a rosa chicloso.',
+        family: 'Oliva / neutro-verdoso',
+        avoid: 'Pink beige y correctores muy rosados'
+      }
+    };
+
+    function renderUndertoneResult() {
+      const box = document.getElementById('undertoneResult');
+      if (!box) return;
+      const key = profile?.subtone;
+      const res = UNDERTONE_RESULTS[key];
+      if (!res) {
+        box.innerHTML = '<p class="muted" style="font-size:0.86rem">Aún no tienes un subtono calculado. Complétalo en el onboarding o usa "Rehacer diagnóstico".</p>';
+        document.getElementById('undertoneRecs').innerHTML = '';
+        return;
+      }
+      box.innerHTML = `
+        <div class="stat-row" style="border:none; padding:2px 0;"><span class="stat-label">Resultado</span><span class="stat-value">${res.title}</span></div>
+        <p class="muted mt-1" style="font-size:0.86rem; line-height:1.55;">${res.desc}</p>
+        <div class="stat-row" style="border:none; padding:2px 0;"><span class="stat-label">Familia</span><span class="stat-value" style="font-size:0.85rem">${res.family}</span></div>
+        <div class="stat-row" style="border:none; padding:2px 0;"><span class="stat-label">Evitar</span><span class="stat-value" style="font-size:0.85rem">${res.avoid}</span></div>
+      `;
+      renderUndertoneRecs(key);
+    }
+
+    // Bases: filtra por el campo undertone real del catálogo.
+    // Labios: NO hay campo de familia de color en el catálogo de labiales,
+    // así que en vez de adivinar por nombre de shade (frágil, depende de
+    // que el nombre del producto contenga cierta palabra) se reutiliza
+    // hexToLab() — el mismo eje b* (frío↔cálido) que ya usas en el
+    // explorador ITA°/ΔE00 del Laboratorio de color.
+    function renderUndertoneRecs(subtoneKey) {
+      const box = document.getElementById('undertoneRecs');
+      if (!box) return;
+      if (typeof PRODUCTS === 'undefined') { box.innerHTML = ''; return; }
+
+      const bases = PRODUCTS.filter(p => p.category === 'base' && p.undertone === subtoneKey).slice(0, 4);
+
+      const lipPool = PRODUCTS.filter(p => p.category === 'labios').map(p => ({ ...p, _b: hexToLab(p.swatch).b, _L: hexToLab(p.swatch).L }));
+      const avgB = lipPool.reduce((s, p) => s + p._b, 0) / (lipPool.length || 1);
+      let lips = [];
+      if (subtoneKey === 'frio') lips = [...lipPool].sort((a, b) => a._b - b._b).slice(0, 3);
+      else if (subtoneKey === 'calido') lips = [...lipPool].sort((a, b) => b._b - a._b).slice(0, 3);
+      else if (subtoneKey === 'oliva') lips = [...lipPool].sort((a, b) => a._L - b._L).slice(0, 3);
+      else lips = [...lipPool].sort((a, b) => Math.abs(a._b - avgB) - Math.abs(b._b - avgB)).slice(0, 3);
+
+      const card = (p) => `
+        <div class="product-card">
+          <div class="p-swatch" style="background:${p.swatch}"></div>
+          <div class="p-info">
+            <div class="p-name">${p.brand}</div>
+            <div class="p-shade">${p.line ? p.line + ' · ' : ''}${p.shade}</div>
+            <div class="p-tags">${p.category}${p.undertone ? ' · ' + p.undertone : ''}</div>
+          </div>
+          <div class="p-price">${p.price} €</div>
+        </div>`;
+
+      box.innerHTML = `
+        <p class="muted" style="font-size:0.78rem; margin:10px 0 6px;">Bases orientadas a tu subtono</p>
+        ${bases.length ? bases.map(card).join('') : '<p class="muted" style="font-size:0.82rem;">No hay bases etiquetadas con este subtono en el catálogo.</p>'}
+        <p class="muted" style="font-size:0.78rem; margin:14px 0 6px;">Labiales de armonía probable</p>
+        ${lips.map(card).join('')}
+      `;
+    }
+
+    // "Rehacer diagnóstico" — reutiliza SUBTONE_QUESTIONS (la misma
+    // fuente de verdad del onboarding) pero con su propio estado y
+    // render, para no interferir con la máquina de estados de obStep.
+    let retakeAnswers = [];
+    let retakeQIndex = 0;
+
+    function toggleSubtoneRetake() {
+      const box = document.getElementById('subtoneRetakeBox');
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        retakeAnswers = [];
+        retakeQIndex = 0;
+        renderRetakeQuestion();
+      }
+      box.classList.toggle('hidden');
+    }
+
+    function renderRetakeQuestion() {
+      const q = SUBTONE_QUESTIONS[retakeQIndex];
+      document.getElementById('subtoneRetakeLabel').textContent = `Pregunta ${retakeQIndex + 1} de ${SUBTONE_QUESTIONS.length}`;
+      document.getElementById('subtoneRetakeQText').textContent = q.text;
+      document.getElementById('subtoneRetakeOptions').innerHTML = q.options.map((o, i) =>
+        `<button type="button" class="question-option" onclick="answerRetake(${i})">${o.t}</button>`
+      ).join('');
+    }
+
+    function answerRetake(idx) {
+      retakeAnswers.push(SUBTONE_QUESTIONS[retakeQIndex].options[idx].s);
+      retakeQIndex++;
+      if (retakeQIndex < SUBTONE_QUESTIONS.length) {
+        renderRetakeQuestion();
+        return;
+      }
+      const scores = { calido: 0, frio: 0, neutro: 0, oliva: 0 };
+      retakeAnswers.forEach(a => { Object.keys(a).forEach(k => scores[k] = (scores[k] || 0) + a[k]); });
+      profile.subtone = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+      saveProfile();
+      document.getElementById('subtoneRetakeBox').classList.add('hidden');
+      renderUndertoneResult();
+      showToast('Subtono actualizado: ' + profile.subtone);
+    }
+
+    // ---- Simulador de correctores ----
+    const CORRECTOR_DATA = {
+      ojeras: {
+        title: 'Ojeras — ¿qué color predomina?',
+        problems: [
+          { id: 'azul', label: 'Azuladas / moradas', corrector: 'Salmón o melocotón', hex: '#e8a090',
+            why: 'El salmón neutraliza el azul-violeta (complementario aproximado en piel).',
+            how: 'Aplica una capa fina solo en el surco y la zona azulada. Difumina hacia fuera. Encima, corrector del tono de piel o base ligera. En pieles medias-profundas puede funcionar mejor un salmón más coral.' },
+          { id: 'gris', label: 'Grises / muy oscuras', corrector: 'Naranja o coral suave', hex: '#e89060',
+            why: 'El naranja cancela el gris-marrón oscuro con más fuerza que el salmón claro.',
+            how: 'Usa muy poca cantidad. En fototipos altos el naranja es más eficaz que el melocotón claro. Sella siempre para evitar que se marque.' },
+          { id: 'marron', label: 'Marrones (pigmento)', corrector: 'Corrector del tono de piel + cobertura', hex: '#c9a88a',
+            why: 'La hiperpigmentación marrón no se "cancela" con verde o salmón; se iguala con cobertura del tono correcto.',
+            how: 'Prioriza un corrector de alta cobertura del mismo subtono que tu base. El color-correcting puro aquí ayuda poco.' }
+        ]
+      },
+      rojeces: {
+        title: 'Rojeces — ¿dónde y cómo son?',
+        problems: [
+          { id: 'difusa', label: 'Rojeces difusas / rosácea', corrector: 'Verde (poco)', hex: '#7a9a6a',
+            why: 'El verde es el complementario del rojo: reduce la intensidad antes de la base.',
+            how: 'Producto específico verde o mix mínimo de corrector verde. Difumina hasta que el rojo baje, no hasta ver la cara verde. Luego base normal.' },
+          { id: 'grano', label: 'Granito rojo localizado', corrector: 'Verde puntual', hex: '#6a8a5a',
+            why: 'Misma lógica del complementario, pero solo en el punto.',
+            how: 'Toque mínimo con pincel fino o dedo limpio. Deja secar un segundo y cubre con corrector del tono de piel.' }
+        ]
+      },
+      sallow: {
+        title: 'Tono apagado / amarillento',
+        problems: [
+          { id: 'sallow', label: 'Piel sallow (amarilla-grisácea)', corrector: 'Lavanda o lila suave', hex: '#c8b0d0',
+            why: 'El lavanda neutraliza el amarillo excesivo y devuelve luminosidad percibida.',
+            how: 'Capa muy fina en zonas apagadas (centro del rostro). No uses en todo el rostro: puede dejar velo gris si te pasas. Mejor bajo la base, no encima.' }
+        ]
+      },
+      moretones: {
+        title: 'Moretones o zonas violáceas',
+        problems: [
+          { id: 'morado', label: 'Violáceo / morado', corrector: 'Amarillo suave o salmón', hex: '#e8d080',
+            why: 'El amarillo contrarresta el violeta; el salmón ayuda si hay mezcla azul-morada.',
+            how: 'Aplica solo en la mancha. Cuando el color baje, iguala con corrector del tono de piel. Evita capas gruesas que se cuarteen.' }
+        ]
+      },
+      hiperpigmentacion: {
+        title: 'Hiperpigmentación',
+        problems: [
+          { id: 'manchas', label: 'Manchas marrones / melasma', corrector: 'Corrector tono piel (cobertura)', hex: '#c9a070',
+            why: 'El pigmento marrón no se corrige con rueda de color clásica; se iguala con el tono y la cobertura adecuados.',
+            how: 'Corrector de buena cobertura, mismo subtono que tu base. A veces un toque de corrector melocotón debajo ayuda en manchas muy grises, pero el trabajo principal es cobertura + subtono.' }
+        ]
+      }
+    };
+
+    let _correctorZone = null;
+
+    function selectCorrectorZone(zone) {
+      _correctorZone = zone;
+      const data = CORRECTOR_DATA[zone];
+      if (!data) return;
+      document.getElementById('correctorResultCard').classList.add('hidden');
+      document.getElementById('correctorProblemCard').classList.remove('hidden');
+      document.getElementById('correctorProblemTitle').textContent = data.title;
+      document.getElementById('correctorProblems').innerHTML = data.problems.map(p =>
+        `<button type="button" class="question-option" onclick="selectCorrectorProblem('${zone}','${p.id}')">${p.label}</button>`
+      ).join('');
+    }
+
+    function selectCorrectorProblem(zone, problemId) {
+      const problem = CORRECTOR_DATA[zone].problems.find(p => p.id === problemId);
+      if (!problem) return;
+      document.getElementById('correctorProblemCard').classList.add('hidden');
+      document.getElementById('correctorResultCard').classList.remove('hidden');
+      document.getElementById('correctorResultTitle').textContent = problem.corrector;
+      document.getElementById('correctorSwatch').style.background = problem.hex;
+      document.getElementById('correctorColorName').textContent = problem.corrector;
+      document.getElementById('correctorWhy').textContent = problem.why;
+      document.getElementById('correctorHow').textContent = problem.how;
+    }
+
+    function resetCorrectorLab() {
+      _correctorZone = null;
+      const problemCard = document.getElementById('correctorProblemCard');
+      const resultCard = document.getElementById('correctorResultCard');
+      if (problemCard) problemCard.classList.add('hidden');
+      if (resultCard) resultCard.classList.add('hidden');
+    }
+
+    function setupCorrectorTechChecklist() {
+      const box = document.getElementById('correctorTechChecklist');
+      const status = document.getElementById('correctorTechStatus');
+      if (!box || !status || box.dataset.bound) return;
+      box.dataset.bound = '1';
+      box.addEventListener('change', () => {
+        const checks = box.querySelectorAll('input[type="checkbox"]');
+        const total = checks.length;
+        const done = [...checks].filter(c => c.checked).length;
+        status.textContent = `${done} de ${total} pasos` + (done === total ? ' · Completado' : '');
+        status.style.color = done === total ? 'var(--success)' : 'var(--ink-soft)';
+      });
+    }
     // ========== FACE MAP ==========
     function renderFaceMap() {
       const shape = profile?.face || 'ovalado';
@@ -3489,7 +3931,7 @@
       }
     ];
 
-    function askConsultant(question) {
+    function askConsultantLegacy(question) {
       const lowerQ = question.toLowerCase();
       let bestMatch = null, maxMatches = 0;
       CONSULTANT_KB.forEach(rule => {
@@ -3499,10 +3941,343 @@
       if (bestMatch) return bestMatch.response();
       const fitzLabel = FITZ_TYPES.find(f => f.id === profile?.fitz)?.label;
       const fallbacks = [
-        '¿Podrías ser más concreta? Puedo hablarte de rojeces, ojeras, brillo/grasa, labiales, colorete, bases o contorno según tu forma de rostro.',
-        fitzLabel ? `Sé que tu fototipo es ${fitzLabel} y tu subtono ${profile?.subtone || '—'}. Pregúntame sobre bases, contorno, labiales o corrección de color y lo uso.` : 'Completa tu perfil (Perfil → Repetir onboarding) para que pueda darte respuestas ajustadas a tu piel real.'
+        '¿Podrías ser más concreta? Puedo hablarte de rojeces, ojeras, brillo/grasa, labiales, colorete, bases, contorno o armar un look completo.',
+        fitzLabel ? `Sé que tu fototipo es ${fitzLabel} y tu subtono ${profile?.subtone || '—'}. Pregúntame sobre bases, contorno, labiales, look del día o corrección de color y lo uso.` : 'Completa tu perfil (Perfil → Repetir onboarding) para que pueda darte respuestas ajustadas a tu piel real.'
       ];
       return `<p>${fallbacks[Math.floor(Math.random() * fallbacks.length)]}</p>`;
+    }
+
+    // ---- Consultoría V2: diálogo multi-paso por botones + Look del día ----
+    // El flujo nuevo cubre labios/base/ojeras/look con preguntas
+    // guiadas; askConsultantLegacy (arriba) se conserva como respaldo
+    // para lo que el flujo no cubre — piel grasa/seca y consejo de
+    // contorno por forma de rostro, que son más específicos que el
+    // "look" genérico.
+    const CONSULTANT_FLOWS = {
+      labios: {
+        start: 'labios_tipo',
+        nodes: {
+          labios_tipo: {
+            bot: 'Para labios: ¿qué buscas hoy?',
+            options: [
+              { label: 'Nude / natural', next: 'labios_momento', data: { lipStyle: 'nude' } },
+              { label: 'Berry / malva', next: 'labios_momento', data: { lipStyle: 'berry' } },
+              { label: 'Rojo', next: 'labios_momento', data: { lipStyle: 'rojo' } },
+              { label: 'Coral / terracota', next: 'labios_momento', data: { lipStyle: 'coral' } }
+            ]
+          },
+          labios_momento: {
+            bot: '¿Para qué momento?',
+            options: [
+              { label: 'Día / oficina', next: 'labios_result', data: { occasion: 'dia' } },
+              { label: 'Noche / evento', next: 'labios_result', data: { occasion: 'noche' } },
+              { label: 'Me da igual', next: 'labios_result', data: { occasion: 'any' } }
+            ]
+          },
+          labios_result: { type: 'result', kind: 'labios' }
+        }
+      },
+      base: {
+        start: 'base_need',
+        nodes: {
+          base_need: {
+            bot: '¿Qué necesitas de la base?',
+            options: [
+              { label: 'Cobertura ligera', next: 'base_result', data: { coverage: 'ligera' } },
+              { label: 'Cobertura media', next: 'base_result', data: { coverage: 'media' } },
+              { label: 'Cobertura alta', next: 'base_result', data: { coverage: 'alta' } },
+              { label: 'Solo recomendación por ΔE00', next: 'base_result', data: { coverage: 'any' } }
+            ]
+          },
+          base_result: { type: 'result', kind: 'base' }
+        }
+      },
+      ojeras: {
+        start: 'ojeras_color',
+        nodes: {
+          ojeras_color: {
+            bot: '¿De qué color se ven tus ojeras?',
+            options: [
+              { label: 'Azuladas / moradas', next: 'ojeras_result', data: { ojera: 'azul' } },
+              { label: 'Grises / muy oscuras', next: 'ojeras_result', data: { ojera: 'gris' } },
+              { label: 'Marrones (pigmento)', next: 'ojeras_result', data: { ojera: 'marron' } }
+            ]
+          },
+          ojeras_result: { type: 'result', kind: 'ojeras' }
+        }
+      },
+      look: {
+        start: 'look_occasion',
+        nodes: {
+          look_occasion: {
+            bot: 'Vamos a montar un look. ¿Para qué ocasión?',
+            options: [
+              { label: 'Día / natural', next: 'look_result', data: { occasion: 'dia' } },
+              { label: 'Oficina', next: 'look_result', data: { occasion: 'oficina' } },
+              { label: 'Noche', next: 'look_result', data: { occasion: 'noche' } },
+              { label: 'Evento / foto', next: 'look_result', data: { occasion: 'evento' } }
+            ]
+          },
+          look_result: { type: 'result', kind: 'look' }
+        }
+      }
+    };
+
+    // "contorno"/"contour"/"sculpt" y el redirigido de "rojec" se
+    // quitaron a propósito: pisaban el consejo específico de contorno
+    // por forma de rostro y la regla de rojeces faciales que ya
+    // existían — mejor conservarlos como respaldo (askConsultantLegacy)
+    // que sustituirlos por un flujo más genérico.
+    const CONSULTANT_INTENTS = [
+      { keys: ['labial', 'labios', 'boca', 'pintalabios', 'lipstick'], flow: 'labios' },
+      { keys: ['base', 'foundation', 'fondo', 'cobertura'], flow: 'base' },
+      { keys: ['ojera', 'ojeras', 'ojer'], flow: 'ojeras' },
+      { keys: ['look', 'maquillaje completo', 'qué me pongo', 'recomiéndame un look'], flow: 'look' },
+      { keys: ['colorete', 'blush', 'mejillas'], flow: 'look' }
+    ];
+
+    let consultantState = { flow: null, node: null, data: {}, history: [] };
+
+    function resetConsultantFlow() {
+      consultantState = { flow: null, node: null, data: {}, history: consultantState.history || [] };
+    }
+    function detectConsultantIntent(text) {
+      const t = text.toLowerCase();
+      for (const intent of CONSULTANT_INTENTS) {
+        if (intent.keys.some(k => t.includes(k))) return intent.flow;
+      }
+      return null;
+    }
+    function consultantOptionsHtml(options) {
+      return `<div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+        ${options.map((o, i) =>
+          `<button type="button" class="btn btn-secondary" style="font-size:0.82rem;padding:10px 12px" onclick="consultantChoose(${i})">${o.label}</button>`
+        ).join('')}
+      </div>`;
+    }
+    function consultantProductCard(p) {
+      return `<div class="chat-product">
+        <strong>${p.brand}</strong> · ${p.line ? p.line + ' · ' : ''}${p.shade} · ${p.price} €
+        <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary" style="width:auto;padding:6px 10px;font-size:0.72rem" onclick="consultantOpenProduct('${p.category}','${p.brand}','${String(p.shade).replace(/'/g, "\\'")}')">Ver en catálogo</button>
+          <button type="button" class="btn" style="width:auto;padding:6px 10px;font-size:0.72rem" onclick="consultantTryInAr('${p.category}','${p.swatch}')">Probar en AR</button>
+        </div>
+      </div>`;
+    }
+    function filterLipsByStyle(style, occasion) {
+      let list = PRODUCTS.filter(p => p.category === 'labios');
+      const sub = profile?.subtone;
+      if (style === 'nude') list = list.filter(p => /twig|whirl|teddy|pillow|nude|bond|taupe|beige/i.test(p.shade + (p.line || '')));
+      if (style === 'berry') list = list.filter(p => /berry|diva|glaston|walk of shame|plum|media|dubonnet/i.test(p.shade + (p.line || '')));
+      if (style === 'rojo') list = list.filter(p => /ruby|red|chili|woo|uncensored|pioneer|diva/i.test(p.shade + (p.line || '')));
+      if (style === 'coral') list = list.filter(p => /coral|sienna|marrakesh|peach|lady danger/i.test(p.shade + (p.line || '')));
+      if (sub === 'frio' && style === 'rojo') list = list.filter(p => !/orange|sienna|marrakesh/i.test(p.shade));
+      if (!list.length) list = PRODUCTS.filter(p => p.category === 'labios');
+      return list.slice(0, 3);
+    }
+    function filterBasesByNeed(coverage) {
+      let list = PRODUCTS.filter(p => p.category === 'base');
+      const sub = profile?.subtone;
+      if (sub && sub !== 'oliva') list = list.filter(p => !p.undertone || p.undertone === sub);
+      if (sub === 'oliva') list = list.filter(p => p.olive || p.undertone === 'calido' || p.undertone === 'neutro');
+      if (coverage && coverage !== 'any') {
+        list = list.filter(p =>
+          (coverage === 'ligera' && /media/i.test(p.coverage || '') === false && !/alta/i.test(p.coverage || ''))
+          || (coverage === 'alta' && /alta/i.test(p.coverage || ''))
+          || (coverage === 'media' && /media/i.test(p.coverage || '')));
+      }
+      if (profile?.skinLab && typeof deltaE2000 === 'function' && typeof hexToLab === 'function') {
+        list.forEach(p => { p._de = deltaE2000(profile.skinLab, hexToLab(p.swatch)); });
+        list.sort((a, b) => (a._de ?? 99) - (b._de ?? 99));
+      }
+      return list.slice(0, 3);
+    }
+    function buildOjerasReply(ojera) {
+      const map = {
+        azul: { title: 'Salmón / melocotón', tip: 'Neutraliza el azul-violeta. Poca cantidad solo en el surco, luego corrector tono piel.' },
+        gris: { title: 'Naranja / coral suave', tip: 'Mejor que el salmón claro en ojeras muy oscuras o piel media-profunda.' },
+        marron: { title: 'Corrector tono piel (cobertura)', tip: 'El marrón pigmentario no se cancela con color: se iguala con cobertura del subtono correcto.' }
+      };
+      const r = map[ojera] || map.azul;
+      return `<p><strong>${r.title}</strong></p><p>${r.tip}</p>
+        <p class="muted" style="font-size:0.82rem;margin-top:8px">Puedes abrir el simulador de correctores para el detalle por zona.</p>
+        <div style="margin-top:8px">
+          <button type="button" class="btn btn-secondary" style="width:auto;padding:8px 12px;font-size:0.78rem" onclick="showScreen('corrector-lab')">Abrir simulador</button>
+          <button type="button" class="btn btn-secondary" style="width:auto;padding:8px 12px;font-size:0.78rem;margin-left:6px" onclick="showScreen('corrector-technique')">Ver técnica</button>
+        </div>`;
+    }
+    function buildFlowResult(kind, data) {
+      const sub = profile?.subtone || 'sin definir';
+      if (kind === 'labios') {
+        const items = filterLipsByStyle(data.lipStyle, data.occasion);
+        return `<p>Con subtono <strong>${sub}</strong> y estilo <strong>${data.lipStyle}</strong>${data.occasion && data.occasion !== 'any' ? ' · ' + data.occasion : ''}, estas opciones del catálogo encajan bien para explorar:</p>
+          ${items.map(consultantProductCard).join('')}`;
+      }
+      if (kind === 'base') {
+        const items = filterBasesByNeed(data.coverage);
+        return `<p>Bases orientadas a tu perfil (subtono <strong>${sub}</strong>${profile?.skinLab ? ' · ranking ΔE00' : ''}):</p>
+          ${items.map(consultantProductCard).join('')}
+          <p class="muted" style="font-size:0.8rem;margin-top:8px">Los swatches son aproximaciones; valida a luz natural.</p>`;
+      }
+      if (kind === 'ojeras') return buildOjerasReply(data.ojera);
+      if (kind === 'look') return buildLookOfTheDay(data.occasion || 'dia', true);
+      return '<p>No tengo un resultado para este flujo.</p>';
+    }
+    function consultantAdvanceTo(nodeId) {
+      const flow = CONSULTANT_FLOWS[consultantState.flow];
+      if (!flow) return;
+      const node = flow.nodes[nodeId];
+      consultantState.node = nodeId;
+      if (node.type === 'result') {
+        addChatMessage(buildFlowResult(node.kind, consultantState.data), 'bot');
+        addChatMessage('<p style="font-size:0.82rem">¿Quieres otra cosa? Escribe libremente o di <strong>look del día</strong>.</p>', 'bot');
+        resetConsultantFlow();
+        return;
+      }
+      addChatMessage(`<p>${node.bot}</p>${consultantOptionsHtml(node.options)}`, 'bot');
+    }
+    function consultantChoose(index) {
+      const flow = CONSULTANT_FLOWS[consultantState.flow];
+      const node = flow?.nodes[consultantState.node];
+      if (!node || !node.options || !node.options[index]) return;
+      const opt = node.options[index];
+      addChatMessage(`<p>${opt.label}</p>`, 'user');
+      Object.assign(consultantState.data, opt.data || {});
+      consultantAdvanceTo(opt.next);
+    }
+    function consultantOpenProduct(category, brand, shade) {
+      showScreen('products');
+      setTimeout(() => {
+        const cat = document.getElementById('prodCategory');
+        const brandSel = document.getElementById('prodBrand');
+        if (cat) { cat.value = category; cat.dispatchEvent(new Event('change')); }
+        if (brandSel) {
+          if (typeof populateBrandFilter === 'function') { brandSel.dataset.filledFor = ''; populateBrandFilter(); }
+          brandSel.value = brand;
+          brandSel.dispatchEvent(new Event('change'));
+        }
+        if (typeof renderProducts === 'function') renderProducts();
+        showToast('Catálogo · ' + brand + ' · ' + shade);
+      }, 200);
+    }
+    function consultantTryInAr(category, swatch) {
+      if (typeof AR_CATEGORY_TOOL !== 'undefined') {
+        arCatalogColor = swatch;
+        if (typeof setArTool === 'function') setArTool(AR_CATEGORY_TOOL[category] || 'lips');
+      }
+      showScreen('ar');
+      showToast('Tono cargado en AR (aprox.)');
+    }
+    function guessOccasionFromText(text) {
+      const t = text.toLowerCase();
+      if (/noche|fiesta|evento|boda/.test(t)) return 'noche';
+      if (/oficina|trabajo|reunión|reunion/.test(t)) return 'oficina';
+      if (/foto|cámara|camara|video/.test(t)) return 'evento';
+      return 'dia';
+    }
+
+    // ---- Look del día — generado desde perfil + catálogo real ----
+    function buildLookOfTheDay(occasion, forChat) {
+      const sub = profile?.subtone || 'neutro';
+      occasion = occasion || 'dia';
+
+      let bases = PRODUCTS.filter(p => p.category === 'base');
+      if (sub === 'oliva') bases = bases.filter(p => p.olive || p.undertone === 'calido' || p.undertone === 'neutro');
+      else if (sub) bases = bases.filter(p => !p.undertone || p.undertone === sub);
+      if (profile?.skinLab && typeof deltaE2000 === 'function') {
+        bases.forEach(p => { p._de = deltaE2000(profile.skinLab, hexToLab(p.swatch)); });
+        bases.sort((a, b) => (a._de ?? 99) - (b._de ?? 99));
+      }
+      const base = bases[0];
+
+      let blushes = PRODUCTS.filter(p => p.category === 'colorete');
+      if (occasion === 'dia' || occasion === 'oficina') {
+        blushes = blushes.filter(p => /orgasm|melba|pillow|happy|peach|nude|soft|dandelion/i.test(p.shade + (p.line || '')) || p.finish === 'mate' || p.finish === 'natural');
+      }
+      const blush = blushes[0] || PRODUCTS.find(p => p.category === 'colorete');
+
+      let lips;
+      if (occasion === 'dia' || occasion === 'oficina') {
+        lips = filterLipsByStyle('nude', occasion);
+        if (sub === 'calido') lips = filterLipsByStyle('coral', occasion).concat(lips);
+      } else {
+        lips = filterLipsByStyle(sub === 'calido' ? 'rojo' : 'berry', occasion);
+      }
+      const lip = lips[0] || PRODUCTS.find(p => p.category === 'labios');
+
+      let extra = null;
+      if (occasion === 'noche' || occasion === 'evento') {
+        extra = PRODUCTS.find(p => p.category === 'delineado' && /black|brushblack|perversion|cuz/i.test(p.shade))
+          || PRODUCTS.find(p => p.category === 'sombras');
+      }
+
+      const occasionLabel = { dia: 'Día / natural', oficina: 'Oficina', noche: 'Noche', evento: 'Evento / foto' }[occasion] || occasion;
+      const parts = [];
+      if (base) parts.push({ role: 'Base', p: base });
+      if (blush) parts.push({ role: 'Colorete', p: blush });
+      if (lip) parts.push({ role: 'Labios', p: lip });
+      if (extra) parts.push({ role: extra.category === 'delineado' ? 'Delineado' : 'Ojos', p: extra });
+
+      const tips = {
+        dia: 'Capas finas. Prioriza piel y un solo punto de color (labios o mejillas).',
+        oficina: 'Acabado natural, labial que no requiera retoques constantes.',
+        noche: 'Puedes subir intensidad en labios y definir ojos. Sella bien.',
+        evento: 'Mate en zona T, labial de larga duración, prueba a la luz del flash si puedes.'
+      };
+
+      let html = `<p><strong>Look del día</strong> · ${occasionLabel}</p>
+        <p style="font-size:0.84rem">Perfil: subtono <strong>${sub}</strong>${profile?.fitz ? ' · fototipo ' + profile.fitz : ''}.</p>
+        <p style="font-size:0.84rem;margin-bottom:8px">${tips[occasion] || tips.dia}</p>`;
+
+      parts.forEach(({ role, p }) => {
+        html += `<div class="chat-product"><span style="text-transform:uppercase;letter-spacing:0.06em;font-size:0.68rem;color:var(--wine)">${role}</span><br>
+          <strong>${p.brand}</strong> · ${p.line ? p.line + ' · ' : ''}${p.shade} · ${p.price} €
+          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary" style="width:auto;padding:6px 10px;font-size:0.72rem" onclick="consultantOpenProduct('${p.category}','${p.brand}','${String(p.shade).replace(/'/g, "\\'")}')">Catálogo</button>
+            <button type="button" class="btn" style="width:auto;padding:6px 10px;font-size:0.72rem" onclick="consultantTryInAr('${p.category}','${p.swatch}')">AR</button>
+          </div>
+        </div>`;
+      });
+
+      const savePayload = JSON.stringify(parts.map(x => ({ role: x.role, brand: x.p.brand, shade: x.p.shade }))).replace(/"/g, '&quot;');
+      html += `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn btn-secondary" style="width:auto;padding:8px 12px;font-size:0.75rem" onclick='saveLookOfTheDay(${savePayload}, "${occasion}")'>Guardar en historial</button>
+        <button type="button" class="btn btn-secondary" style="width:auto;padding:8px 12px;font-size:0.75rem" onclick="addChatMessage(buildLookOfTheDay('${occasion}', true), 'bot')">Otra variante</button>
+      </div>
+      <p class="muted" style="font-size:0.78rem;margin-top:8px">Sugerencia automática orientativa — no sustituye prueba real a la luz del día.</p>`;
+
+      if (!forChat) {
+        const box = document.getElementById('lookOfDayResult');
+        if (box) box.innerHTML = html;
+      }
+      return html;
+    }
+    function saveLookOfTheDay(parts, occasion) {
+      const name = 'Look del día · ' + (occasion || 'día');
+      const note = (parts || []).map(p => p.role + ': ' + p.brand + ' ' + p.shade).join(' · ');
+      addLookToHistory(name, note);
+      showToast('Look guardado en historial');
+    }
+
+    function askConsultant(question) {
+      const text = question.trim();
+      consultantState.history.push({ role: 'user', text });
+
+      const flowId = detectConsultantIntent(text);
+      if (flowId && CONSULTANT_FLOWS[flowId]) {
+        consultantState.flow = flowId;
+        consultantState.node = CONSULTANT_FLOWS[flowId].start;
+        consultantState.data = {};
+        // El propio flujo añade su burbuja vía consultantAdvanceTo — se
+        // devuelve null para que sendConsultantMessage no añada una
+        // segunda burbuja de "un momento" que se quedaría huérfana.
+        setTimeout(() => consultantAdvanceTo(consultantState.node), 50);
+        return null;
+      }
+      if (/look del d[ií]a|look de hoy|quiero un look/i.test(text)) {
+        return buildLookOfTheDay(guessOccasionFromText(text), true);
+      }
+      return askConsultantLegacy(text);
     }
 
     let consultantInitialized = false;
@@ -3511,7 +4286,13 @@
       consultantInitialized = true;
       const sub = profile?.subtone ? profile.subtone : 'sin definir';
       const fitzLabel = FITZ_TYPES.find(f => f.id === profile?.fitz)?.label;
-      addChatMessage(`<p>Hola. Tengo guardado tu subtono (<strong>${sub}</strong>)${fitzLabel ? ` y tu fototipo (<strong>${fitzLabel}</strong>)` : ''}. Pregúntame sobre labiales, colorete, bases, contorno, rojeces u ojeras.</p>`, 'bot');
+      addChatMessage(`<p>Hola. Tengo guardado tu subtono (<strong>${sub}</strong>)${fitzLabel ? ` y tu fototipo (<strong>${fitzLabel}</strong>)` : ''}. Pregúntame sobre labiales, colorete, bases, contorno, rojeces, ojeras, o pide un look del día.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+          <button type="button" class="btn btn-secondary" style="width:auto;padding:8px 10px;font-size:0.75rem" onclick="document.getElementById('consultant-input').value='labial';sendConsultantMessage();">Labial</button>
+          <button type="button" class="btn btn-secondary" style="width:auto;padding:8px 10px;font-size:0.75rem" onclick="document.getElementById('consultant-input').value='base';sendConsultantMessage();">Base</button>
+          <button type="button" class="btn btn-secondary" style="width:auto;padding:8px 10px;font-size:0.75rem" onclick="document.getElementById('consultant-input').value='ojeras';sendConsultantMessage();">Ojeras</button>
+          <button type="button" class="btn" style="width:auto;padding:8px 10px;font-size:0.75rem" onclick="document.getElementById('consultant-input').value='look del día';sendConsultantMessage();">Look del día</button>
+        </div>`, 'bot');
     }
     function addChatMessage(html, sender) {
       const history = document.getElementById('chat-history');
@@ -3527,7 +4308,10 @@
       if (!text) return;
       addChatMessage(`<p>${text.replace(/</g, '&lt;')}</p>`, 'user');
       input.value = '';
-      setTimeout(() => addChatMessage(askConsultant(text), 'bot'), 300);
+      setTimeout(() => {
+        const reply = askConsultant(text);
+        if (reply) addChatMessage(reply, 'bot');
+      }, 300);
     }
 
     function renderProducts() {
@@ -4520,7 +5304,13 @@
       const container = document.getElementById('glossaryContainer');
       if (!container) return;
       document.getElementById('glossaryCount').textContent = EDU_GLOSSARY.length;
-      container.innerHTML = EDU_GLOSSARY.map(g => `
+      // Ordenado alfabéticamente para mostrar (con comparación en
+      // español, que trata bien acentos/ñ) — se ordena una copia,
+      // no el array original, porque EDU_GLOSSARY también se usa
+      // para detectar términos dentro de las lecciones y ahí el
+      // orden no importa pero no hace falta tocarlo.
+      const sorted = [...EDU_GLOSSARY].sort((a, b) => a.term.localeCompare(b.term, 'es', { sensitivity: 'base' }));
+      container.innerHTML = sorted.map(g => `
         <div class="glossary-item" onclick="this.querySelector('.definition').classList.toggle('show')">
           <div class="term">${g.term}</div>
           <div class="definition">${g.def}</div>
