@@ -55,6 +55,33 @@
       --rose: var(--blush);
       --text: var(--ink);
       --muted: var(--ink-soft);
+      --header-bg: rgba(251,246,238,0.94);
+      --nav-bg: rgba(251,246,238,0.96);
+    }
+    /* Variables de modo oscuro — se activan con [data-theme="dark"]
+       en <html>, sobrescribiendo las mismas variables que ya usa toda
+       la app (ningún componente necesita CSS aparte). */
+    [data-theme="dark"] {
+      --paper: #1B1214;
+      --paper-2: #271A1D;
+      --ink: #F2E9DA;
+      --ink-soft: #B7A69B;
+      --wine: #B5495D;
+      --wine-light: #C97A8B;
+      --gold: #C9A874;
+      --gold-soft: #D9C298;
+      --blush: #4A3438;
+      --line: rgba(242,233,218,0.14);
+      --line-strong: rgba(242,233,218,0.26);
+      --success: #6FAE87;
+      --danger: #D97070;
+      --card: #241A1C;
+      --bg: var(--paper);
+      --bg2: var(--paper-2);
+      --text: var(--ink);
+      --muted: var(--ink-soft);
+      --header-bg: rgba(27,18,20,0.94);
+      --nav-bg: rgba(27,18,20,0.96);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -74,7 +101,7 @@
     /* ---------- Masthead ---------- */
     header.app-header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(251,246,238,0.94); backdrop-filter: blur(10px);
+      background: var(--header-bg); backdrop-filter: blur(10px);
       padding: 14px 18px 0; display: block;
       border-bottom: 1px solid var(--line);
     }
@@ -110,7 +137,7 @@
     /* ---------- Nav ---------- */
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      background: rgba(251,246,238,0.96); backdrop-filter: blur(14px);
+      background: var(--nav-bg); backdrop-filter: blur(14px);
       border-top: 1px solid var(--line);
       display: flex; justify-content: space-around;
       padding: 10px 6px calc(10px + var(--safe-bottom));
@@ -149,6 +176,7 @@
       background: transparent; border: 1px solid var(--ink); color: var(--ink);
     }
     .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+    .theme-option.active { background: var(--wine); border-color: var(--wine); color: var(--paper); }
     .btn-ghost {
       background: transparent; color: var(--ink-soft); border: none; padding: 10px;
       text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong);
@@ -464,7 +492,7 @@
       display: flex; gap: 6px;
     }
     .mq-view-controls button {
-      background: rgba(251,246,238,0.92); border: none; padding: 7px 12px;
+      background: var(--header-bg); border: none; padding: 7px 12px;
       font-family: "Inter", sans-serif; font-size: 0.68rem; color: var(--ink); cursor: pointer;
     }
     .mq-section { padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -496,6 +524,18 @@
   </style>
 </head>
 <body>
+  <script>
+    // Aplicar el tema ANTES de pintar nada más, para evitar un
+    // parpadeo (flash) de claro→oscuro al cargar. 'auto' sigue la
+    // preferencia del sistema; si no hay nada guardado, también.
+    (function() {
+      try {
+        const saved = localStorage.getItem('chromis_theme') || 'auto';
+        const isDark = saved === 'dark' || (saved === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
   <div id="offlineBanner">Modo offline · datos sincronizados localmente</div>
   <div class="toast" id="toast"></div>
   <div id="achievement-toast">
@@ -511,7 +551,10 @@
           <span class="eyebrow">Cuaderno de maquillaje</span>
           <div class="logo">CHROMIS <span>Atelier</span></div>
         </div>
-        <div id="headerStatus" class="badge">V3</div>
+        <div class="flex" style="gap:6px;align-items:center">
+          <button id="themeQuickToggle" class="btn-ghost" style="padding:4px 8px;font-size:1rem" onclick="toggleThemeQuick()" aria-label="Cambiar tema claro/oscuro">🌙</button>
+          <div id="headerStatus" class="badge">V3</div>
+        </div>
       </div>
       <div class="swatch-bar" id="swatchBar"></div>
     </header>
@@ -653,10 +696,9 @@
 
       <div class="card">
         <span class="eyebrow">Técnica del día</span>
-        <h3>Strobing</h3>
-        <p><em>Iluminación estratégica sin sombreado pesado.</em></p>
-        <p class="muted" style="font-size:0.85rem">Referencia: principios de luz y volumen (Birren 1978 adaptado).</p>
-        <button class="btn btn-secondary mt-1" onclick="showScreen('color')">Ver laboratorio de color</button>
+        <h3 id="techOfDayTitle">—</h3>
+        <p id="techOfDayDesc" style="font-size:0.9rem;line-height:1.5"></p>
+        <button class="btn btn-secondary mt-1" id="techOfDayBtn">Practicar esta técnica →</button>
       </div>
 
       <div class="card">
@@ -1348,7 +1390,7 @@
         <div id="arGuide" class="camera-overlay" style="opacity:0;transition:opacity 0.4s">
           <div class="face-guide"></div>
         </div>
-        <button class="btn-ghost" id="btn-ar-recalibrate" style="position:absolute;bottom:8px;right:8px;background:rgba(251,246,238,0.9);padding:6px 10px;border-radius:2px" onclick="recalibrateAR()">↻ Recalibrar</button>
+        <button class="btn-ghost" id="btn-ar-recalibrate" style="position:absolute;bottom:8px;right:8px;background:var(--header-bg);padding:6px 10px;border-radius:2px" onclick="recalibrateAR()">↻ Recalibrar</button>
       </div>
       <div class="flex">
         <button class="btn flex-1" id="btn-ar-start" onclick="startAR()">Activar cámara AR</button>
@@ -1560,6 +1602,16 @@
           <div class="stat"><div class="number" id="pScore">0%</div><div class="label">Aciertos</div></div>
         </div>
       </div>
+
+      <div class="card mb-1">
+        <span class="eyebrow">Apariencia</span>
+        <div class="flex" style="gap:6px;margin-top:8px">
+          <button class="btn btn-secondary theme-option" data-theme="light" style="flex:1" onclick="setTheme('light')">☀️ Claro</button>
+          <button class="btn btn-secondary theme-option" data-theme="dark" style="flex:1" onclick="setTheme('dark')">🌙 Oscuro</button>
+          <button class="btn btn-secondary theme-option" data-theme="auto" style="flex:1" onclick="setTheme('auto')">Auto</button>
+        </div>
+      </div>
+
       <div class="grid-2 mb-1">
         <button class="btn btn-secondary" onclick="showScreen('history')">Historial de looks</button>
         <button class="btn btn-secondary" onclick="showScreen('kit')">Kit de emergencia</button>
@@ -1928,6 +1980,25 @@
     let cameraStream = null;
     let cameraResult = null;
 
+    // ========== TEMA (claro/oscuro/automático) ==========
+    function applyTheme(mode) {
+      const isDark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.querySelectorAll('.theme-option').forEach(b => b.classList.toggle('active', b.dataset.theme === mode));
+      const quickBtn = document.getElementById('themeQuickToggle');
+      if (quickBtn) quickBtn.textContent = isDark ? '☀️' : '🌙';
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#1B1214' : '#FBF6EE');
+    }
+    function setTheme(mode) {
+      try { localStorage.setItem('chromis_theme', mode); } catch (e) {}
+      applyTheme(mode);
+    }
+    function toggleThemeQuick() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      setTheme(isDark ? 'light' : 'dark');
+    }
+
     // ========== INIT ==========
     function init() {
       if ('serviceWorker' in navigator) {
@@ -1936,6 +2007,17 @@
       window.addEventListener('online', () => document.body.classList.remove('offline'));
       window.addEventListener('offline', () => document.body.classList.add('offline'));
       if (!navigator.onLine) document.body.classList.add('offline');
+
+      let savedTheme = 'auto';
+      try { savedTheme = localStorage.getItem('chromis_theme') || 'auto'; } catch (e) {}
+      applyTheme(savedTheme);
+      // Si está en automático, seguir los cambios de preferencia del
+      // sistema en vivo (p.ej. si el iPhone cambia de tema a cierta hora).
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        let current = 'auto';
+        try { current = localStorage.getItem('chromis_theme') || 'auto'; } catch (e) {}
+        if (current === 'auto') applyTheme('auto');
+      });
 
       loadAllState();
       updateSwatchBar();
@@ -2740,6 +2822,7 @@
 
     function updateAllUI() {
       updateSwatchBar();
+      renderTechniqueOfDayCard();
       if (!profile) return;
       const hour = new Date().getHours();
       const greet = hour < 12 ? 'Buenos días' : hour < 20 ? 'Buenas tardes' : 'Buenas noches';
@@ -5164,9 +5247,49 @@
       }).join('');
       eduUpdateLevelBadge();
     }
-    function openEduLesson(id) {
+    // ---- Técnica del día — antes era texto fijo (siempre "Strobing")
+    // que enlazaba al Laboratorio de color, donde no hay nada de
+    // Strobing. Ahora rota de verdad (por día del año) entre 7
+    // técnicas reales que SÍ existen como pasos de lecciones —
+    // enlaza directo al paso exacto, y la descripción es más
+    // didáctica, ampliada a partir de los tips reales de ese paso
+    // (no texto nuevo inventado ni citas sin respaldo).
+    const TECHNIQUE_OF_DAY = [
+      { title: 'Strobing', lessonId: 8, stepIndex: 0,
+        desc: 'Iluminador (no contorno) solo en los puntos más altos del rostro: pómulos, puente de la nariz, arco de cupido, lagrimal y barbilla. La luz da la sensación de volumen que normalmente busca el contorno, pero con menos producto y un efecto más natural.' },
+      { title: 'Contorno 3D', lessonId: 6, stepIndex: 0,
+        desc: 'Tres tonos en vez de uno: claro en los puntos altos (donde daría la luz natural), medio en las zonas de transición, y oscuro solo en las sombras reales del rostro (sienes, bajo el pómulo, mandíbula). Más realista que un contorno de un solo tono.' },
+      { title: 'Baking', lessonId: 6, stepIndex: 2,
+        desc: 'Una capa generosa de polvo translúcido sobre el corrector (típicamente bajo los ojos y en zona T), dejándola actuar unos 10 minutos sin tocar para que el calor de la piel la fije. Se retira el exceso con brocha — fijación de larga duración y acabado muy pulido.' },
+      { title: 'Cut-crease', lessonId: 7, stepIndex: 1,
+        desc: 'Una línea definida en el pliegue del ojo con sombra oscura, que "corta" visualmente el párpado móvil del hueso de la ceja. Se limpia el borde inferior con corrector o sombra clara, logrando un contraste marcado entre ambas zonas.' },
+      { title: 'Overlining', lessonId: 5, stepIndex: 4,
+        desc: 'Perfilar 1-2 mm por fuera del borde natural del labio, pero solo en el centro — nunca en las comisuras, o se nota el efecto. Bien difuminado, da sensación de labios más llenos sin cambiar su forma real.' },
+      { title: 'Smokey eye clásico', lessonId: 7, stepIndex: 0,
+        desc: 'Degradado de sombra oscura desde la raíz de las pestañas hacia arriba, difuminando bien los bordes para que no queden líneas duras. La forma general dibuja una "V" hacia el exterior del ojo — eso es lo que da el efecto ahumado.' },
+      { title: 'Delineado con rabillo', lessonId: 7, stepIndex: 3,
+        desc: 'El ángulo del rabillo (la parte que sube hacia la sien) es lo que decide si el delineado queda elegante o desproporcionado — apuntar hacia la sien, no hacia arriba del todo, ayuda a acertarlo. Una guía de cinta adhesiva facilita el trazo mientras coges soltura.' }
+    ];
+    function getTechniqueOfDay() {
+      const start = new Date(new Date().getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((Date.now() - start) / 86400000);
+      return TECHNIQUE_OF_DAY[dayOfYear % TECHNIQUE_OF_DAY.length];
+    }
+    function renderTechniqueOfDayCard() {
+      const t = getTechniqueOfDay();
+      const titleEl = document.getElementById('techOfDayTitle');
+      const descEl = document.getElementById('techOfDayDesc');
+      const btnEl = document.getElementById('techOfDayBtn');
+      if (!titleEl) return;
+      titleEl.textContent = t.title;
+      descEl.textContent = t.desc;
+      btnEl.onclick = () => openEduLesson(t.lessonId, t.stepIndex);
+    }
+
+    function openEduLesson(id, startStep) {
       renderEduLesson(id);
       showScreen('lesson');
+      if (typeof startStep === 'number' && startStep > 0) eduJumpToStep(startStep);
     }
     // Tarjeta "Continuar" en el índice de Aprender: acceso rápido a la
     // lección donde te quedaste, sin tener que buscarla en la lista.

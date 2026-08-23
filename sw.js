@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chromis-v3-v15';
+const CACHE_NAME = 'chromis-v3-v18';
 const ASSETS = [
   './',
   './index.html',
