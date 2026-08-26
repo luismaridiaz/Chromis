@@ -431,6 +431,36 @@
     .step-diagram-wrap .cap { font-size: 0.6rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.03em; margin-top: 3px; }
     .step-tips ul, .step-tips ol { padding-left: 16px; font-size: 0.86rem; color: var(--ink-soft); }
     .step-tips ul li, .step-tips ol li { margin-bottom: 5px; }
+
+    /* ---------- Técnicas de colocación/gesto: diagramas + player ---------- */
+    .tech-diagram {
+      position: relative; width: 100%; max-width: 280px; margin: 0 auto 12px;
+      aspect-ratio: 3/4; background: var(--paper-2); border: 1px solid var(--line-strong);
+      border-radius: 130px 130px 90px 90px; overflow: hidden;
+    }
+    .tech-diagram svg { width: 100%; height: 100%; display: block; }
+    .tech-diagram .zone-label { font-family: Inter, sans-serif; font-size: 9px; font-weight: 600; fill: var(--ink); pointer-events: none; }
+    .tech-step-nav { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 12px; }
+    .tech-step-dots { display: flex; gap: 5px; justify-content: center; margin: 8px 0; }
+    .tech-step-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+    .tech-step-dots span.on { background: var(--wine); }
+    .tech-list-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid var(--line);
+      cursor: pointer; font-size: 0.9rem; color: var(--ink);
+      background: none; border-left: none; border-right: none; border-top: none; width: 100%; text-align: left;
+    }
+    .tech-list-item:active { color: var(--wine); }
+    .tech-list-item .tech-meta { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+    .tech-result-toggle { display: flex; gap: 0; margin: 0 auto 10px; max-width: 280px; border: 1px solid var(--line-strong); }
+    .tech-result-toggle button {
+      flex: 1; padding: 8px 10px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; font-family: Inter, sans-serif; border: none; background: transparent;
+      color: var(--ink-soft); cursor: pointer;
+    }
+    .tech-result-toggle button.on-good { background: var(--success); color: var(--paper); }
+    .tech-result-toggle button.on-bad { background: var(--danger); color: var(--paper); }
+    .tech-result-caption { text-align: center; font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 8px; font-style: italic; font-family: Fraunces, serif; }
     .timer-display {
       font-family: "Fraunces", serif; font-size: 1.9rem; text-align: center;
       padding: 10px; margin: 12px 0; color: var(--wine); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -809,6 +839,7 @@
           <button class="btn btn-secondary" onclick="showScreen('face')">Mapa facial</button>
           <button class="btn btn-secondary" onclick="showScreen('routines')">Rutinas por evento</button>
           <button class="btn btn-secondary" onclick="showScreen('mannequin')">Maniquí</button>
+          <button class="btn btn-secondary" onclick="showScreen('techniques')">Técnicas de colocación</button>
         </div>
         <p class="muted mt-1" style="font-size:0.78rem">El maniquí sirve para ensayar en abstracto. Para practicar de verdad, usa el <a href="#" onclick="showScreen('ar');return false" style="color:var(--wine)">Probador AR</a> sobre tu propia cara.</p>
       </div>
@@ -1044,6 +1075,48 @@
     </section>
 
     <!-- COLOR LAB -->
+    <section id="screen-techniques" class="screen">
+      <button class="btn-ghost" style="padding-left:0" onclick="showScreen('learn')">← Aprender</button>
+      <span class="eyebrow">Colocación y gesto</span>
+      <h2>Técnicas de colocación</h2>
+      <p class="muted mb-2">Mapas y gestos: dónde y cómo aplicar. 23 técnicas esenciales, con diagrama de zona en cada paso.</p>
+      <p id="techniquesCount" class="muted" style="font-size:0.8rem;margin-bottom:8px"></p>
+      <div id="techniquesList"></div>
+    </section>
+
+    <section id="screen-technique-player" class="screen">
+      <button class="btn-ghost" style="padding-left:0" onclick="showScreen('techniques')">← Técnicas</button>
+      <span class="eyebrow" id="techEyebrow">Técnica</span>
+      <h2 id="techTitle" style="margin-top:4px">—</h2>
+      <p class="muted" id="techSubtitle" style="margin-bottom:12px"></p>
+
+      <div id="techResultToggle" class="tech-result-toggle hidden">
+        <button type="button" id="techBtnGood" onclick="setTechResult('good')">Bien</button>
+        <button type="button" id="techBtnBad" onclick="setTechResult('bad')">Mal</button>
+      </div>
+      <p class="tech-result-caption hidden" id="techResultCaption"></p>
+      <div class="tech-diagram" id="techDiagram"></div>
+
+      <div class="card" style="margin-top:8px">
+        <div class="step-num-serif" id="techStepNum">Paso 1 de 3</div>
+        <h3 id="techStepTitle" style="margin-top:6px">—</h3>
+        <p class="muted" id="techStepText" style="font-size:0.88rem;line-height:1.55"></p>
+        <div class="disclaimer" id="techStepTip" style="margin-top:10px"></div>
+      </div>
+
+      <div class="tech-step-dots" id="techDots"></div>
+
+      <div class="tech-step-nav">
+        <button class="btn btn-secondary flex-1" id="techPrevBtn" onclick="techPrevStep()">Anterior</button>
+        <button class="btn flex-1" id="techNextBtn" onclick="techNextStep()">Siguiente</button>
+      </div>
+
+      <div class="flex" style="gap:10px;margin-top:12px">
+        <button class="btn btn-secondary flex-1" onclick="techOpenMannequin()">Maniquí</button>
+        <button class="btn btn-secondary flex-1" id="techArBtn" onclick="techOpenAR()">Probar en AR</button>
+      </div>
+    </section>
+
     <section id="screen-color" class="screen">
       <button class="btn-ghost" style="padding-left:0" onclick="showScreen('learn')">← Aprender</button>
       <span class="eyebrow">Teoría del color aplicada</span>
@@ -2122,7 +2195,7 @@
           return;
         }
         profile = data.profile;
-        eduState = Object.assign({ currentLesson:0, currentStep:0, completedLessons:[], totalQuizzesCompleted:0, totalQuizScore:0, xp:0 }, data.edu || {});
+        eduState = Object.assign({ currentLesson:0, currentStep:0, completedLessons:[], totalQuizzesCompleted:0, totalQuizScore:0, xp:0, completedTechniques:[] }, data.edu || {});
         _historyCache = Array.isArray(data.history) ? data.history.slice(0, 10) : [];
         persistAllState();
         consultantInitialized = false;
@@ -2142,13 +2215,21 @@
     // Pantallas hijas de "Aprender" y de "Perfil": no tienen botón
     // propio en el nav inferior, pero deben mantener resaltada la
     // pestaña padre para no perder la orientación.
-    const LEARN_CHILD_SCREENS = ['routines', 'player', 'lesson', 'practice', 'glossary', 'mannequin', 'color', 'face', 'color-theory', 'corrector-lab', 'corrector-technique'];
+    const LEARN_CHILD_SCREENS = ['routines', 'player', 'lesson', 'practice', 'glossary', 'mannequin', 'color', 'face', 'color-theory', 'corrector-lab', 'corrector-technique', 'techniques', 'technique-player'];
     const PROFILE_CHILD_SCREENS = ['history', 'kit', 'consultant'];
 
     function showScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       const el = document.getElementById('screen-' + id);
       if (el) el.classList.add('active');
+      // showScreen() nunca reseteaba el scroll — si venías de una lista
+      // larga (p.ej. las 23 técnicas) y habías bajado para tocar algo
+      // al final, la pantalla nueva heredaba esa misma posición de
+      // scroll, dejando el contenido de arriba fuera de vista. Afecta
+      // a toda la navegación, no solo a un caso — se resetea siempre.
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
       let navHighlight = id;
       if (LEARN_CHILD_SCREENS.includes(id)) navHighlight = 'learn';
       if (PROFILE_CHILD_SCREENS.includes(id)) navHighlight = 'profile';
@@ -2166,6 +2247,7 @@
       if (id === 'routines') renderRoutineList();
       if (id === 'products') renderProducts();
       if (id === 'consultant') initConsultantScreen();
+      if (id === 'techniques') renderTechniquesList();
       if (id === 'learn') { renderEduLessonList(); updateContinueLessonCard(); updateXpUI(); }
       if (id === 'lesson') renderEduLesson(eduState.currentLesson);
       if (id === 'practice') initEduQuiz();
@@ -3379,6 +3461,655 @@
         status.style.color = done === total ? 'var(--success)' : 'var(--ink-soft)';
       });
     }
+    // ========== TÉCNICAS DE COLOCACIÓN/GESTO (16) ==========
+    // Distinto del mapa de zonas de las lecciones (círculos simples
+    // sobre un óvalo): aquí cada técnica tiene su propio diagrama SVG
+    // dibujado a mano (formas reales de hueco de mejilla, triángulo de
+    // corrector, cuenca del ojo...) más flechas de dirección — pensado
+    // para el gesto concreto, no solo la zona general.
+    const FACE_DIAGRAMS = {
+      _face: {
+        outline: 'M100 20 C60 20 35 70 35 120 C35 190 60 245 100 250 C140 245 165 190 165 120 C165 70 140 20 100 20 Z',
+        eyes: 'M70 105 Q78 98 86 105 M114 105 Q122 98 130 105',
+        brows: 'M62 88 Q78 80 92 88 M108 88 Q122 80 138 88',
+        nose: 'M100 110 L100 145 M92 145 Q100 150 108 145',
+        lips: 'M85 175 Q100 185 115 175 Q100 190 85 175'
+      },
+      contour_cheek: {
+        zones: [
+          { d: 'M48 140 Q55 155 70 160 Q58 150 48 140', fill: 'rgba(107,74,58,0.45)', label: 'Hueco L', lx: 42, ly: 155 },
+          { d: 'M152 140 Q145 155 130 160 Q142 150 152 140', fill: 'rgba(107,74,58,0.45)', label: 'Hueco R', lx: 148, ly: 155 }
+        ],
+        arrows: [
+          { x1: 58, y1: 158, x2: 72, y2: 145 },
+          { x1: 142, y1: 158, x2: 128, y2: 145 }
+        ]
+      },
+      contour_jaw: {
+        zones: [{ d: 'M50 200 Q100 220 150 200 Q100 235 50 200', fill: 'rgba(107,74,58,0.4)', label: 'Mandíbula', lx: 100, ly: 228 }],
+        arrows: [{ x1: 70, y1: 215, x2: 90, y2: 208 }]
+      },
+      highlight_points: {
+        zones: [
+          { d: 'M88 128 a6 5 0 1 0 12 0 a6 5 0 1 0 -12 0', fill: 'rgba(255,232,200,0.7)', label: '', lx: 100, ly: 120 },
+          { d: 'M72 150 a8 6 0 1 0 16 0 a8 6 0 1 0 -16 0', fill: 'rgba(255,232,200,0.55)', label: 'Pómulo', lx: 68, ly: 148 },
+          { d: 'M112 150 a8 6 0 1 0 16 0 a8 6 0 1 0 -16 0', fill: 'rgba(255,232,200,0.55)', label: '', lx: 130, ly: 148 },
+          { d: 'M94 210 a6 4 0 1 0 12 0 a6 4 0 1 0 -12 0', fill: 'rgba(255,232,200,0.5)', label: 'Mentón', lx: 100, ly: 222 }
+        ],
+        arrows: []
+      },
+      blush_apple: {
+        zones: [
+          { d: 'M55 155 a16 12 0 1 0 32 0 a16 12 0 1 0 -32 0', fill: 'rgba(232,140,140,0.45)', label: 'Manzana', lx: 55, ly: 175 },
+          { d: 'M113 155 a16 12 0 1 0 32 0 a16 12 0 1 0 -32 0', fill: 'rgba(232,140,140,0.45)', label: '', lx: 140, ly: 175 }
+        ],
+        arrows: []
+      },
+      blush_diagonal: {
+        zones: [
+          { d: 'M50 145 L85 165 L75 175 L45 155 Z', fill: 'rgba(232,140,140,0.4)', label: 'Diagonal', lx: 48, ly: 170 },
+          { d: 'M150 145 L115 165 L125 175 L155 155 Z', fill: 'rgba(232,140,140,0.4)', label: '', lx: 150, ly: 170 }
+        ],
+        arrows: [
+          { x1: 55, y1: 150, x2: 80, y2: 168 },
+          { x1: 145, y1: 150, x2: 120, y2: 168 }
+        ]
+      },
+      corrector_triangle: {
+        zones: [
+          { d: 'M70 115 L95 115 L82 145 Z', fill: 'rgba(232,160,144,0.5)', label: 'Triángulo', lx: 58, ly: 130 },
+          { d: 'M105 115 L130 115 L118 145 Z', fill: 'rgba(232,160,144,0.5)', label: '', lx: 132, ly: 130 }
+        ],
+        arrows: []
+      },
+      corrector_spot: {
+        zones: [{ d: 'M100 160 a5 5 0 1 0 0.1 0', fill: 'rgba(122,154,106,0.55)', label: 'Punto', lx: 108, ly: 162 }],
+        arrows: []
+      },
+      brow_mapping: {
+        zones: [
+          { d: 'M68 88 L68 100', fill: 'none', stroke: '#7A2333', label: '1 Inicio', lx: 52, ly: 80 },
+          { d: 'M100 78 L100 95', fill: 'none', stroke: '#7A2333', label: '2 Arco', lx: 102, ly: 72 },
+          { d: 'M132 88 L132 100', fill: 'none', stroke: '#7A2333', label: '3 Final', lx: 134, ly: 80 }
+        ],
+        arrows: [],
+        guides: [
+          { x1: 100, y1: 150, x2: 68, y2: 90 },
+          { x1: 100, y1: 150, x2: 100, y2: 80 },
+          { x1: 100, y1: 150, x2: 132, y2: 90 }
+        ]
+      },
+      brow_strokes: {
+        zones: [{ d: 'M65 90 Q78 85 90 90', fill: 'none', stroke: 'rgba(60,40,30,0.5)', label: 'Dirección', lx: 70, ly: 78 }],
+        arrows: [{ x1: 68, y1: 92, x2: 88, y2: 88 }]
+      },
+      eyeshadow_crease: {
+        zones: [
+          { d: 'M65 100 Q78 92 92 100 Q78 108 65 100', fill: 'rgba(120,90,70,0.4)', label: 'Cuenca', lx: 55, ly: 98 },
+          { d: 'M108 100 Q122 92 135 100 Q122 108 108 100', fill: 'rgba(120,90,70,0.4)', label: '', lx: 138, ly: 98 }
+        ],
+        arrows: [
+          { x1: 78, y1: 105, x2: 78, y2: 95 },
+          { x1: 122, y1: 105, x2: 122, y2: 95 }
+        ]
+      },
+      eyeshadow_lid: {
+        zones: [
+          { d: 'M66 105 Q78 112 90 105 Q78 118 66 105', fill: 'rgba(140,100,160,0.35)', label: 'Párpado', lx: 55, ly: 115 },
+          { d: 'M110 105 Q122 112 134 105 Q122 118 110 105', fill: 'rgba(140,100,160,0.35)', label: '', lx: 138, ly: 115 }
+        ],
+        arrows: []
+      },
+      eyeliner_line: {
+        zones: [
+          { d: 'M68 108 Q80 112 92 108', fill: 'none', stroke: 'rgba(20,20,20,0.75)', label: 'Línea', lx: 55, ly: 108 },
+          { d: 'M108 108 Q120 112 132 108', fill: 'none', stroke: 'rgba(20,20,20,0.75)', label: '', lx: 138, ly: 108 }
+        ],
+        arrows: []
+      },
+      eyeliner_wing: {
+        zones: [
+          { d: 'M68 108 Q80 112 92 108 L98 104', fill: 'none', stroke: 'rgba(20,20,20,0.8)', label: 'Wing', lx: 100, ly: 98 },
+          { d: 'M132 108 Q120 112 108 108 L102 104', fill: 'none', stroke: 'rgba(20,20,20,0.8)', label: '', lx: 95, ly: 98 }
+        ],
+        arrows: [
+          { x1: 92, y1: 108, x2: 100, y2: 100 },
+          { x1: 108, y1: 108, x2: 100, y2: 100 }
+        ]
+      },
+      lip_overline: {
+        zones: [
+          { d: 'M82 172 Q100 168 118 172 Q100 188 82 172', fill: 'rgba(180,60,80,0.25)', label: 'Natural', lx: 100, ly: 198 },
+          { d: 'M80 168 Q100 162 120 168', fill: 'none', stroke: 'rgba(122,35,51,0.7)', label: '+1–2 mm', lx: 122, ly: 162 }
+        ],
+        arrows: [{ x1: 100, y1: 175, x2: 100, y2: 165 }]
+      },
+      lip_gradient: {
+        zones: [{ d: 'M85 175 Q100 185 115 175 Q100 190 85 175', fill: 'rgba(180,60,80,0.5)', label: 'Centro', lx: 100, ly: 198 }],
+        arrows: [
+          { x1: 100, y1: 182, x2: 88, y2: 176 },
+          { x1: 100, y1: 182, x2: 112, y2: 176 }
+        ]
+      },
+      seal_tzone: {
+        zones: [{ d: 'M85 95 L115 95 L110 160 L90 160 Z', fill: 'rgba(200,190,170,0.35)', label: 'Zona T', lx: 100, ly: 130 }],
+        arrows: []
+      }
+    };
+
+    function renderFaceDiagram(diagramId, container) {
+      const face = FACE_DIAGRAMS._face;
+      const diag = FACE_DIAGRAMS[diagramId] || { zones: [], arrows: [] };
+      const zones = (diag.zones || []).map(z => {
+        if (z.stroke && z.fill === 'none') {
+          return `<path d="${z.d}" fill="none" stroke="${z.stroke}" stroke-width="2"/>` +
+            (z.label ? `<text class="zone-label" x="${z.lx}" y="${z.ly}">${z.label}</text>` : '');
+        }
+        return `<path d="${z.d}" fill="${z.fill || 'rgba(122,35,51,0.3)'}" stroke="none"/>` +
+          (z.label ? `<text class="zone-label" x="${z.lx}" y="${z.ly}">${z.label}</text>` : '');
+      }).join('');
+      const arrows = (diag.arrows || []).map(a =>
+        `<line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}" stroke="var(--wine)" stroke-width="1.5" marker-end="url(#arrowhead)"/>`
+      ).join('');
+      const guides = (diag.guides || []).map(g =>
+        `<line x1="${g.x1}" y1="${g.y1}" x2="${g.x2}" y2="${g.y2}" stroke="var(--gold)" stroke-width="1" stroke-dasharray="3 2"/>`
+      ).join('');
+      container.innerHTML = `
+        <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--wine)"/>
+            </marker>
+          </defs>
+          <path d="${face.outline}" fill="var(--card)" stroke="var(--ink)" stroke-width="1.2"/>
+          <path d="${face.brows}" fill="none" stroke="var(--ink-soft)" stroke-width="1.5"/>
+          <path d="${face.eyes}" fill="none" stroke="var(--ink-soft)" stroke-width="1.2"/>
+          <path d="${face.nose}" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
+          <path d="${face.lips}" fill="rgba(122,35,51,0.15)" stroke="var(--ink-soft)" stroke-width="1"/>
+          ${guides}${zones}${arrows}
+        </svg>`;
+    }
+
+    // ---- Resultados Bien/Mal — solo para las 10 técnicas donde el
+    // documento pegado y mis 16 técnicas reales coinciden. El propio
+    // documento mencionaba ~35 técnicas y 14 pares bien/mal; yo solo
+    // tengo 16 técnicas, así que 5 pares (blush_draping, eyeshadow
+    // outer_v, nose_contour, bronzer_zones, highlight_full) no tienen
+    // una técnica real a la que engancharse — se han omitido en vez de
+    // dejarlos como datos muertos sin usar.
+    Object.assign(FACE_DIAGRAMS, {
+      contour_cheek_bad: {
+        zones: [
+          { d: 'M55 155 a16 12 0 1 0 32 0 a16 12 0 1 0 -32 0', fill: 'rgba(169,59,59,0.4)', label: 'En manzana', lx: 48, ly: 178 },
+          { d: 'M113 155 a16 12 0 1 0 32 0 a16 12 0 1 0 -32 0', fill: 'rgba(169,59,59,0.4)', label: '', lx: 148, ly: 178 }
+        ], arrows: []
+      },
+      blush_apple_bad: {
+        zones: [
+          { d: 'M58 140 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0', fill: 'rgba(169,59,59,0.45)', label: 'Círculo duro', lx: 48, ly: 168 },
+          { d: 'M114 140 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0', fill: 'rgba(169,59,59,0.45)', label: '', lx: 148, ly: 168 }
+        ], arrows: []
+      },
+      blush_diagonal_bad: {
+        zones: [
+          { d: 'M52 148 L88 172 L82 178 L48 154 Z', fill: 'rgba(169,59,59,0.45)', label: 'Franja', lx: 42, ly: 170 },
+          { d: 'M148 148 L112 172 L118 178 L152 154 Z', fill: 'rgba(169,59,59,0.45)', label: '', lx: 155, ly: 170 }
+        ], arrows: []
+      },
+      corrector_triangle_bad: {
+        zones: [
+          { d: 'M65 110 L100 110 L100 165 L65 165 Z', fill: 'rgba(169,59,59,0.4)', label: 'Máscara', lx: 48, ly: 140 },
+          { d: 'M100 110 L135 110 L135 165 L100 165 Z', fill: 'rgba(169,59,59,0.4)', label: '', lx: 140, ly: 140 }
+        ], arrows: []
+      },
+      brow_strokes_bad: {
+        zones: [
+          { d: 'M62 84 Q78 78 92 86 L90 94 Q78 88 64 92 Z', fill: 'rgba(169,59,59,0.45)', label: 'Bloque', lx: 55, ly: 76 },
+          { d: 'M108 86 Q122 78 138 84 L136 92 Q122 88 110 94 Z', fill: 'rgba(169,59,59,0.45)', label: '', lx: 140, ly: 76 }
+        ], arrows: []
+      },
+      eyeshadow_crease_bad: {
+        zones: [
+          { d: 'M65 108 L92 108 L92 118 L65 118 Z', fill: 'rgba(169,59,59,0.45)', label: 'Corte duro', lx: 48, ly: 128 },
+          { d: 'M108 108 L135 108 L135 118 L108 118 Z', fill: 'rgba(169,59,59,0.45)', label: '', lx: 140, ly: 128 }
+        ], arrows: []
+      },
+      eyeliner_wing_bad: {
+        zones: [
+          { d: 'M68 108 Q80 112 92 108 L96 114', fill: 'none', stroke: 'rgba(169,59,59,0.9)', label: 'Cola caída', lx: 98, ly: 122 },
+          { d: 'M132 108 Q120 112 108 108 L104 114', fill: 'none', stroke: 'rgba(169,59,59,0.9)', label: '', lx: 90, ly: 122 }
+        ], arrows: []
+      },
+      lip_overline_bad: {
+        zones: [{ d: 'M78 168 Q100 158 122 168 Q100 198 78 168', fill: 'rgba(169,59,59,0.35)', label: 'De más', lx: 100, ly: 205 }],
+        arrows: []
+      },
+      lip_gradient_bad: {
+        zones: [{ d: 'M82 172 Q100 168 118 172 Q100 192 82 172', fill: 'rgba(169,59,59,0.45)', label: 'Plano', lx: 100, ly: 202 }],
+        arrows: []
+      },
+      highlight_points_bad: {
+        zones: [
+          { d: 'M60 165 a20 14 0 1 0 40 0 a20 14 0 1 0 -40 0', fill: 'rgba(169,59,59,0.35)', label: 'Demasiado bajo', lx: 55, ly: 188 },
+          { d: 'M100 165 a20 14 0 1 0 40 0 a20 14 0 1 0 -40 0', fill: 'rgba(169,59,59,0.35)', label: '', lx: 145, ly: 188 }
+        ], arrows: []
+      },
+      // ---- Diagramas "bien" que faltaban de la tanda anterior — el
+      // documento solo traía los "_mal" de estos 4, asumiendo que los
+      // "buenos" ya existían de una lista de ~35 técnicas que nunca
+      // llegó completa. Diseñados a partir del texto real de cada
+      // paso (draping = manzana + diagonal que adelgaza hacia la
+      // sien; V externa = solo tercio externo del párpado, no todo el
+      // párpado como eyeshadow_lid; nariz = líneas suaves + luz
+      // central, sin bajar a la mejilla; bronzer = forma de "3" difusa
+      // en frente-pómulo-mandíbula, cálido, no en el hueco).
+      blush_draping: {
+        zones: [
+          { d: 'M55 155 a13 10 0 1 0 26 0 a13 10 0 1 0 -26 0', fill: 'rgba(232,140,140,0.4)', label: 'Manzana', lx: 55, ly: 175 },
+          { d: 'M65 148 L52 110 L58 106 L72 144 Z', fill: 'rgba(232,140,140,0.22)', label: 'Sube fino', lx: 40, ly: 118 },
+          { d: 'M113 155 a13 10 0 1 0 26 0 a13 10 0 1 0 -26 0', fill: 'rgba(232,140,140,0.4)', label: '', lx: 140, ly: 175 },
+          { d: 'M135 148 L148 110 L142 106 L128 144 Z', fill: 'rgba(232,140,140,0.22)', label: '', lx: 160, ly: 118 }
+        ],
+        arrows: [
+          { x1: 62, y1: 148, x2: 55, y2: 118 },
+          { x1: 138, y1: 148, x2: 145, y2: 118 }
+        ]
+      },
+      eyeshadow_outer_v: {
+        zones: [
+          { d: 'M65 100 Q70 95 78 100 Q72 110 62 106 Q60 102 65 100', fill: 'rgba(120,90,70,0.4)', label: 'V externa', lx: 48, ly: 100 },
+          { d: 'M135 100 Q130 95 122 100 Q128 110 138 106 Q140 102 135 100', fill: 'rgba(120,90,70,0.4)', label: '', lx: 152, ly: 100 }
+        ],
+        arrows: [
+          { x1: 68, y1: 102, x2: 80, y2: 100 },
+          { x1: 132, y1: 102, x2: 120, y2: 100 }
+        ]
+      },
+      nose_contour: {
+        zones: [
+          { d: 'M92 114 Q90 130 93 148', fill: 'none', stroke: 'rgba(107,74,58,0.5)', label: '', lx: 78, ly: 130 },
+          { d: 'M108 114 Q110 130 107 148', fill: 'none', stroke: 'rgba(107,74,58,0.5)', label: 'Suave', lx: 112, ly: 130 },
+          { d: 'M100 114 L100 144', fill: 'none', stroke: 'rgba(255,232,200,0.85)', label: 'Luz', lx: 100, ly: 108 }
+        ],
+        arrows: []
+      },
+      bronzer_zones: {
+        zones: [
+          { d: 'M60 55 Q40 60 42 75 Q44 100 65 108 Q50 100 48 130 Q46 155 65 165', fill: 'none', stroke: 'rgba(220,140,60,0.55)', label: 'Forma de 3', lx: 30, ly: 75 },
+          { d: 'M140 55 Q160 60 158 75 Q156 100 135 108 Q150 100 152 130 Q154 155 135 165', fill: 'none', stroke: 'rgba(220,140,60,0.55)', label: '', lx: 172, ly: 75 }
+        ],
+        arrows: []
+      },
+      blush_draping_bad: {
+        zones: [
+          { d: 'M48 95 a12 10 0 1 0 24 0 a12 10 0 1 0 -24 0', fill: 'rgba(169,59,59,0.4)', label: 'Solo sien', lx: 42, ly: 115 },
+          { d: 'M128 95 a12 10 0 1 0 24 0 a12 10 0 1 0 -24 0', fill: 'rgba(169,59,59,0.4)', label: '', lx: 155, ly: 115 }
+        ], arrows: []
+      },
+      eyeshadow_outer_v_bad: {
+        zones: [
+          { d: 'M86 102 L100 102 L100 120 L86 120 Z', fill: 'rgba(169,59,59,0.5)', label: 'Sin difuminar', lx: 100, ly: 128 },
+          { d: 'M100 102 L114 102 L114 120 L100 120 Z', fill: 'rgba(169,59,59,0.5)', label: '', lx: 100, ly: 128 }
+        ], arrows: []
+      },
+      nose_contour_bad: {
+        zones: [
+          { d: 'M90 112 L90 155', fill: 'none', stroke: 'rgba(169,59,59,0.85)', label: 'Líneas duras', lx: 70, ly: 135 },
+          { d: 'M110 112 L110 155', fill: 'none', stroke: 'rgba(169,59,59,0.85)', label: '', lx: 112, ly: 135 }
+        ], arrows: []
+      },
+      bronzer_zones_bad: {
+        zones: [
+          { d: 'M48 140 Q55 155 70 160 Q58 150 48 140', fill: 'rgba(220,140,60,0.5)', label: 'Bronzer en hueco', lx: 36, ly: 168 },
+          { d: 'M152 140 Q145 155 130 160 Q142 150 152 140', fill: 'rgba(220,140,60,0.5)', label: '', lx: 148, ly: 168 }
+        ], arrows: []
+      },
+      // ---- 6 diagramas "_mal" que faltaban (las técnicas ya tenían
+      // el "bien" desde antes, solo les faltaba el comparador) —
+      // diseñados a partir del texto real de cada paso/tip, no
+      // inventados sueltos.
+      contour_jaw_bad: {
+        // Texto real: "justo debajo del hueso... no encima del rostro"
+        // y "evita un corte duro mandíbula/cuello".
+        zones: [{ d: 'M55 192 L145 192 L145 202 L55 202 Z', fill: 'rgba(169,59,59,0.4)', label: 'Sobre el hueso, sin fundir', lx: 100, ly: 184 }],
+        arrows: []
+      },
+      corrector_spot_bad: {
+        // Texto real: "si se ve el corrector de color, sobra producto"
+        // y "frotar mueve el producto y ensancha la mancha".
+        zones: [{ d: 'M82 148 a20 15 0 1 0 40 0 a20 15 0 1 0 -40 0', fill: 'rgba(169,59,59,0.4)', label: 'Mancha extendida', lx: 100, ly: 175 }],
+        arrows: []
+      },
+      brow_mapping_bad: {
+        // Texto real: "empezar más al centro junta el entrecejo",
+        // "arco demasiado interior acorta la mirada",
+        // "bajar el final cierra la mirada".
+        zones: [
+          { d: 'M85 88 L85 100', fill: 'none', stroke: 'rgba(169,59,59,0.9)', label: 'Muy al centro', lx: 78, ly: 80 },
+          { d: 'M92 80 L92 96', fill: 'none', stroke: 'rgba(169,59,59,0.9)', label: 'Arco adentro', lx: 100, ly: 72 },
+          { d: 'M124 96 L124 110', fill: 'none', stroke: 'rgba(169,59,59,0.9)', label: 'Final caído', lx: 126, ly: 116 }
+        ], arrows: []
+      },
+      eyeshadow_lid_bad: {
+        // Texto real: "dos bloques de color sin fundir se ven de
+        // aficionado".
+        zones: [
+          { d: 'M66 100 L90 100 L90 111 L66 111 Z', fill: 'rgba(140,100,160,0.45)', label: 'Sin fundir', lx: 55, ly: 96 },
+          { d: 'M66 111 L90 111 L90 120 L66 120 Z', fill: 'rgba(107,74,58,0.45)', label: '', lx: 55, ly: 124 },
+          { d: 'M110 100 L134 100 L134 111 L110 111 Z', fill: 'rgba(140,100,160,0.45)', label: '', lx: 145, ly: 96 },
+          { d: 'M110 111 L134 111 L134 120 L110 120 Z', fill: 'rgba(107,74,58,0.45)', label: '', lx: 145, ly: 124 }
+        ], arrows: []
+      },
+      eyeliner_line_bad: {
+        // Texto real: "sin hueco de piel... el hueco de piel se ve
+        // como un corte".
+        zones: [
+          { d: 'M68 103 Q80 106 92 103', fill: 'none', stroke: 'rgba(20,20,20,0.8)', label: 'Hueco visible', lx: 55, ly: 96 },
+          { d: 'M108 103 Q120 106 132 103', fill: 'none', stroke: 'rgba(20,20,20,0.8)', label: '', lx: 145, ly: 96 },
+          { d: 'M68 108 Q80 112 92 108', fill: 'none', stroke: 'rgba(169,59,59,0.6)', label: '', lx: 55, ly: 112 },
+          { d: 'M108 108 Q120 112 132 108', fill: 'none', stroke: 'rgba(169,59,59,0.6)', label: '', lx: 145, ly: 112 }
+        ], arrows: []
+      },
+      seal_tzone_bad: {
+        // Texto real: "no hace falta polvear toda la cara... polvo de
+        // más = textura y cuarteo".
+        zones: [{ d: 'M100 20 C60 20 35 70 35 120 C35 190 60 245 100 250 C140 245 165 190 165 120 C165 70 140 20 100 20 Z', fill: 'rgba(169,59,59,0.22)', label: 'Toda la cara', lx: 100, ly: 40 }],
+        arrows: []
+      },
+      // ---- 2 técnicas de labios nuevas (Labios se había quedado corto
+      // con solo Overlining y Gradiente) ----
+      lip_liner_natural: {
+        zones: [
+          { d: 'M85 175 Q100 185 115 175 Q100 190 85 175', fill: 'none', stroke: 'rgba(122,35,51,0.6)', label: 'Borde real', lx: 100, ly: 200 },
+          { d: 'M96 172 Q100 168 104 172', fill: 'none', stroke: 'rgba(122,35,51,0.85)', label: 'Arco primero', lx: 100, ly: 160 }
+        ], arrows: []
+      },
+      lip_liner_natural_bad: {
+        zones: [{ d: 'M83 174 Q102 180 118 172 Q98 192 80 173', fill: 'none', stroke: 'rgba(169,59,59,0.8)', label: 'Forma inventada', lx: 100, ly: 202 }],
+        arrows: []
+      },
+      lip_matte_layers: {
+        zones: [{ d: 'M85 175 Q100 185 115 175 Q100 190 85 175', fill: 'rgba(180,60,80,0.5)', label: 'Capas finas, uniforme', lx: 100, ly: 200 }],
+        arrows: []
+      },
+      lip_matte_layers_bad: {
+        zones: [
+          { d: 'M85 175 Q92 182 100 180 Q100 190 85 175', fill: 'rgba(169,59,59,0.5)', label: 'Cuarteado/desigual', lx: 68, ly: 200 },
+          { d: 'M100 180 Q108 182 115 175 Q100 190 100 180', fill: 'rgba(180,60,80,0.15)', label: '', lx: 132, ly: 200 }
+        ], arrows: []
+      }
+    });
+    const TECH_RESULT_VARIANTS = {
+      contour_cheek: { good: 'contour_cheek', bad: 'contour_cheek_bad', captionGood: 'Sombra en el hueco, borde inferior limpio.', captionBad: 'Producto en la manzana: ensucia, no esculpe.' },
+      blush_apple: { good: 'blush_apple', bad: 'blush_apple_bad', captionGood: 'Manzana suave, bordes difuminados.', captionBad: 'Círculo duro y alto: se ve de payaso.' },
+      blush_diagonal: { good: 'blush_diagonal', bad: 'blush_diagonal_bad', captionGood: 'Diagonal manzana → sien, centro fundido.', captionBad: 'Franja sin difuminar.' },
+      corrector_triangle: { good: 'corrector_triangle', bad: 'corrector_triangle_bad', captionGood: 'Triángulo moderado, borde inferior invisible.', captionBad: 'Máscara gruesa hasta la mejilla.' },
+      brow_strokes: { good: 'brow_strokes', bad: 'brow_strokes_bad', captionGood: 'Trazos finos en dirección del vello.', captionBad: 'Bloque relleno: ceja dibujada.' },
+      eyeshadow_crease: { good: 'eyeshadow_crease', bad: 'eyeshadow_crease_bad', captionGood: 'Cuenca difuminada, sin corte.', captionBad: 'Franja dura bajo el pliegue.' },
+      eyeliner_wing: { good: 'eyeliner_wing', bad: 'eyeliner_wing_bad', captionGood: 'Cola hacia el final de la ceja.', captionBad: 'Cola caída: cierra la mirada.' },
+      lip_overline: { good: 'lip_overline', bad: 'lip_overline_bad', captionGood: 'Solo 1–2 mm en centro / arco.', captionBad: 'Todo el perímetro + comisuras: se ve falso.' },
+      lip_gradient: { good: 'lip_gradient', bad: 'lip_gradient_bad', captionGood: 'Más color en el centro, borde suave.', captionBad: 'Color plano hasta el borde.' },
+      highlight_points: { good: 'highlight_points', bad: 'highlight_points_bad', captionGood: 'Puntos altos: pómulo, puente, mentón.', captionBad: 'Luz baja y excesiva: parece grasa.' },
+      blush_draping: { good: 'blush_draping', bad: 'blush_draping_bad', captionGood: 'Mejilla que sube a sien, capa ligera.', captionBad: 'Solo mancha en sien, sin integrar mejilla.' },
+      eyeshadow_outer_v: { good: 'eyeshadow_outer_v', bad: 'eyeshadow_outer_v_bad', captionGood: 'V externa fundida hacia la cuenca.', captionBad: 'Triángulo marcado sin difuminar.' },
+      nose_contour: { good: 'nose_contour', bad: 'nose_contour_bad', captionGood: 'Sombra suave lateral + luz central fina.', captionBad: 'Dos rayas paralelas duras.' },
+      bronzer_zones: { good: 'bronzer_zones', bad: 'bronzer_zones_bad', captionGood: 'Bronzer donde pega el sol.', captionBad: 'Bronzer en el hueco de contorno: sucio.' },
+      highlight_full: { good: 'highlight_points', bad: 'highlight_points_bad', captionGood: '2–3 puntos altos bastan.', captionBad: 'Zona baja e intensa.' },
+      contour_jaw: { good: 'contour_jaw', bad: 'contour_jaw_bad', captionGood: 'Sombra justo debajo del hueso, integrada al cuello.', captionBad: 'Producto sobre el hueso, corte duro sin fundir.' },
+      corrector_spot: { good: 'corrector_spot', bad: 'corrector_spot_bad', captionGood: 'Toque mínimo, solo el grano.', captionBad: 'Mancha extendida por frotar de más.' },
+      brow_mapping: { good: 'brow_mapping', bad: 'brow_mapping_bad', captionGood: '3 puntos en su sitio: inicio, arco, final.', captionBad: 'Inicio muy al centro, arco adentro, final caído.' },
+      eyeshadow_lid: { good: 'eyeshadow_lid', bad: 'eyeshadow_lid_bad', captionGood: 'Párpado y cuenca integrados.', captionBad: 'Dos bloques de color sin fundir.' },
+      eyeliner_line: { good: 'eyeliner_line', bad: 'eyeliner_line_bad', captionGood: 'Pegado a la línea de pestañas, sin hueco.', captionBad: 'Hueco de piel visible: se ve como un corte.' },
+      seal_tzone: { good: 'seal_tzone', bad: 'seal_tzone_bad', captionGood: 'Poco polvo, solo donde brilla.', captionBad: 'Toda la cara polveada: textura y cuarteo.' },
+      lip_liner_natural: { good: 'lip_liner_natural', bad: 'lip_liner_natural_bad', captionGood: 'Contorno fiel a tu borde real.', captionBad: 'Forma inventada, no la tuya.' },
+      lip_matte_layers: { good: 'lip_matte_layers', bad: 'lip_matte_layers_bad', captionGood: 'Capas finas, cobertura uniforme.', captionBad: 'Una capa gruesa: se cuartea y queda desigual.' }
+    };
+    let techResultMode = 'good';
+    function setTechResult(mode) {
+      techResultMode = mode === 'bad' ? 'bad' : 'good';
+      const btnG = document.getElementById('techBtnGood');
+      const btnB = document.getElementById('techBtnBad');
+      if (btnG && btnB) {
+        btnG.classList.toggle('on-good', techResultMode === 'good');
+        btnB.classList.toggle('on-bad', techResultMode === 'bad');
+      }
+      updateTechDiagram();
+    }
+    function updateTechDiagram() {
+      if (!techCurrent) return;
+      const box = document.getElementById('techDiagram');
+      const caption = document.getElementById('techResultCaption');
+      const variant = TECH_RESULT_VARIANTS[techCurrent.id];
+      let diagramId = techCurrent.diagram;
+      if (variant) {
+        diagramId = techResultMode === 'bad' ? variant.bad : variant.good;
+        if (caption) { caption.textContent = techResultMode === 'bad' ? variant.captionBad : variant.captionGood; caption.classList.remove('hidden'); }
+      } else if (caption) {
+        caption.classList.add('hidden');
+      }
+      renderFaceDiagram(diagramId, box);
+    }
+
+    const GESTURE_TECHNIQUES = [
+      { id: 'contour_cheek', title: 'Contorno en hueco de mejilla', level: 'Esencial', diagram: 'contour_cheek', arTool: 'contour', mannequin: ['contour'],
+        steps: [
+          { title: 'Localiza el hueco', text: 'Sonríe un segundo. El hueco bajo el pómulo es tu ancla. Ahí empieza el producto, no en la manzana.', tip: 'Si aplicas sobre la manzana, ensucia en lugar de esculpir.' },
+          { title: 'Trazo corto', text: 'Poca cantidad. Trazo horizontal breve solo en el hueco.', tip: 'Es más fácil construir que retirar.' },
+          { title: 'Difumina hacia arriba', text: 'Con brocha limpia, empuja el borde superior hacia el pómulo. El borde inferior debe quedar más limpio.', tip: 'Difuminar hacia abajo alarga la cara de forma rara.' }
+        ] },
+      { id: 'contour_jaw', title: 'Contorno de mandíbula', level: 'Esencial', diagram: 'contour_jaw', arTool: 'contour', mannequin: ['contour'],
+        steps: [
+          { title: 'Línea bajo la mandíbula', text: 'Producto justo debajo del hueso mandibular, no encima del rostro.', tip: 'Encima del hueso parece mancha, no sombra.' },
+          { title: 'Difumina hacia el cuello', text: 'Arrastra suavemente hacia abajo para integrar con el cuello.', tip: 'Evita un corte duro mandíbula/cuello.' }
+        ] },
+      { id: 'highlight_points', title: 'Puntos de iluminador', level: 'Esencial', diagram: 'highlight_points', arTool: 'highlight', mannequin: ['highlight'],
+        steps: [
+          { title: 'Pómulos altos', text: 'Toque en la parte más alta del pómulo, donde pega la luz.', tip: 'Demasiado bajo = grasa, no luz.' },
+          { title: 'Puente de nariz y mentón', text: 'Línea fina en el puente (opcional) y punto en el centro del mentón.', tip: 'En fototipos altos evita iluminador blanco-gris.' }
+        ] },
+      { id: 'blush_apple', title: 'Colorete en manzana', level: 'Esencial', diagram: 'blush_apple', arTool: 'blush', mannequin: ['blush'],
+        steps: [
+          { title: 'Sonríe para marcar', text: 'La "manzana" es el volumen que sube al sonreír. Aplica ahí el colorete.', tip: 'Sin sonreír es fácil subirlo demasiado al ojo.' },
+          { title: 'Difumina hacia fuera', text: 'Bordes suaves hacia la sien, sin mancha circular dura.', tip: 'Un círculo perfecto se ve de payaso.' }
+        ] },
+      { id: 'blush_diagonal', title: 'Colorete diagonal (lifting)', level: 'Intermedio', diagram: 'blush_diagonal', arTool: 'blush', mannequin: ['blush'],
+        steps: [
+          { title: 'De manzana a sien', text: 'Trazo en diagonal desde la manzana hacia la parte alta de la oreja.', tip: 'Ayuda a un efecto lifting visual.' },
+          { title: 'Difumina el centro', text: 'El centro de la mejilla debe quedar suave, sin raya.', tip: 'Si se ve una franja, limpia con sponge y vuelve a fundir.' }
+        ] },
+      { id: 'corrector_triangle', title: 'Triángulo de corrector (ojeras)', level: 'Esencial', diagram: 'corrector_triangle', arTool: null, mannequin: [],
+        steps: [
+          { title: 'Dibuja el triángulo', text: 'Base en el lagrimal/ojera y vértice hacia la mejilla. Solo si hay sombra que bajar.', tip: 'No hace falta un triángulo enorme en todos los rostros.' },
+          { title: 'Color primero si hace falta', text: 'Si la ojera es azul/morada, salmón o melocotón debajo; luego tono piel.', tip: 'Marrón pigmentario se iguala con cobertura, no solo con color.' },
+          { title: 'Difumina el borde inferior', text: 'El borde hacia la mejilla debe desaparecer. Sella con poco polvo si cuartea.', tip: 'Exceso de polvo marca líneas.' }
+        ] },
+      { id: 'corrector_spot', title: 'Corrector puntual (grano)', level: 'Esencial', diagram: 'corrector_spot', arTool: null, mannequin: [],
+        steps: [
+          { title: 'Toque mínimo', text: 'Punto de corrector de color (verde si es rojo) solo en el grano.', tip: 'Si se ve el corrector de color, sobra producto.' },
+          { title: 'Cubre y press', text: 'Encima, corrector tono piel a toques (no frotar).', tip: 'Frotar mueve el producto y ensancha la mancha.' }
+        ] },
+      { id: 'brow_mapping', title: 'Cejas: mapeo de 3 puntos', level: 'Esencial', diagram: 'brow_mapping', arTool: 'brow', mannequin: ['brow'],
+        steps: [
+          { title: 'Inicio', text: 'Lápiz alineado con el lateral de la nariz y el lagrimal: ahí empieza la ceja.', tip: 'Empezar más al centro junta el entrecejo.' },
+          { title: 'Arco', text: 'Lápiz de la ala de la nariz por el centro del iris: punto más alto del arco.', tip: 'Arco demasiado interior acorta la mirada.' },
+          { title: 'Final', text: 'Lápiz de la ala de la nariz al rabillo del ojo: ahí termina la ceja.', tip: 'Bajar el final cierra la mirada.' }
+        ] },
+      { id: 'brow_strokes', title: 'Relleno de ceja (pelo a pelo)', level: 'Intermedio', diagram: 'brow_strokes', arTool: 'brow', mannequin: ['brow'],
+        steps: [
+          { title: 'Dirección del vello', text: 'Trazos finos en la misma dirección del crecimiento.', tip: 'Trazos horizontales planos se ven dibujados.' },
+          { title: 'Menos al inicio', text: 'El tercio interno más ligero; más producto en arco y cola si hace falta.', tip: 'Inicio muy marcado endurece la cara.' }
+        ] },
+      { id: 'eyeshadow_crease', title: 'Sombra en la cuenca', level: 'Intermedio', diagram: 'eyeshadow_crease', arTool: 'eyeshadow', mannequin: ['eyeshadow'],
+        steps: [
+          { title: 'Encuentra el pliegue', text: 'Con el ojo abierto, localiza el surco. Ahí va el tono de transición.', tip: 'Demasiado bajo "cierra" el ojo.' },
+          { title: 'Difumina arriba y fuera', text: 'Movimiento de parabrisas suave; sin borde duro.', tip: 'Brocha limpia al final borra la línea.' }
+        ] },
+      { id: 'eyeshadow_lid', title: 'Sombra en el párpado móvil', level: 'Esencial', diagram: 'eyeshadow_lid', arTool: 'eyeshadow', mannequin: ['eyeshadow'],
+        steps: [
+          { title: 'Pat en el párpado', text: 'Aplica a toques en el párpado móvil; no arrastres fuerte desde el principio.', tip: 'Arrastrar quita producto y mancha la cuenca.' },
+          { title: 'Integra con la cuenca', text: 'Limpia el borde donde párpado y cuenca se juntan.', tip: 'Dos bloques de color sin fundir se ven de aficionado.' }
+        ] },
+      { id: 'eyeliner_line', title: 'Delineado pegado a la línea', level: 'Esencial', diagram: 'eyeliner_line', arTool: 'eyeliner', mannequin: ['eyeliner'],
+        steps: [
+          { title: 'Lo más cerca posible', text: 'Línea fina entre las pestañas o justo encima, sin hueco de piel.', tip: 'El hueco de piel se ve como un corte.' },
+          { title: 'Engrosa solo si quieres', text: 'Puedes reforzar el tercio externo; el interno suele quedar fino.', tip: 'Línea gruesa en el interno cierra el ojo.' }
+        ] },
+      { id: 'eyeliner_wing', title: 'Cola de delineado (wing)', level: 'Intermedio', diagram: 'eyeliner_wing', arTool: 'eyeliner', mannequin: ['eyeliner'],
+        steps: [
+          { title: 'Ángulo hacia la ceja', text: 'La cola sigue la dirección del lagrimal inferior hacia el final de la ceja.', tip: 'Cola caída entristece; demasiado vertical parece agresiva.' },
+          { title: 'Conecta con la línea', text: 'Rellena el triángulo entre la cola y el párpado.', tip: 'Practica con puntos guía antes del trazo continuo.' }
+        ] },
+      { id: 'lip_overline', title: 'Overlining de labios', level: 'Intermedio', diagram: 'lip_overline', arTool: 'lips', mannequin: ['lips'],
+        steps: [
+          { title: 'Solo 1–2 mm', text: 'Sobresale un poco el arco de cupido y el centro del labio inferior, no todo el perímetro.', tip: 'Overlining en las comisuras se ve falso.' },
+          { title: 'Difumina el borde', text: 'El perfilador debe fundirse con el labial; sin línea de contorno evidente.', tip: 'Línea dura delata el truco.' }
+        ] },
+      { id: 'lip_gradient', title: 'Labio degradado (gradiente)', level: 'Intermedio', diagram: 'lip_gradient', arTool: 'lips', mannequin: ['lips'],
+        steps: [
+          { title: 'Color en el centro', text: 'Más producto en el centro del labio; menos hacia los bordes.', tip: 'Efecto "besado" coreano.' },
+          { title: 'Difumina hacia fuera', text: 'Con dedo o brocha, arrastra el color al borde sin perfilar fuerte.', tip: 'Si quieres más definición, perfilador muy suave después.' }
+        ] },
+      { id: 'seal_tzone', title: 'Sellado zona T', level: 'Esencial', diagram: 'seal_tzone', arTool: null, mannequin: [],
+        steps: [
+          { title: 'Poco polvo, sitios concretos', text: 'Nariz, entrecejo, mentón si brilla. No hace falta polvear toda la cara.', tip: 'Polvo de más = textura y cuarteo.' },
+          { title: 'Press, no arrastres', text: 'Presiona con puff o sponge; no pintes en círculos agresivos.', tip: 'Arrastrar mueve el corrector de debajo.' }
+        ] },
+      { id: 'blush_draping', title: 'Colorete draping', level: 'Intermedio', diagram: 'blush_draping', arTool: 'blush', mannequin: ['blush'],
+        steps: [
+          { title: 'Ancla en la manzana', text: 'Sonríe y coloca poco producto en la manzana de la mejilla. Es la base del drapeado, no el final.', tip: 'Si empiezas solo en la sien, el color queda desconectado del resto del rostro.' },
+          { title: 'Sube hacia la sien', text: 'Con brocha limpia o casi limpia, arrastra en diagonal hacia la parte alta de la oreja/sien. El color debe adelgazarse a medida que sube.', tip: 'No hagas una franja del mismo grosor de principio a fin.' },
+          { title: 'Eco suave bajo la ceja (opcional)', text: 'Un toque muy ligero en la sien o bajo el extremo de la ceja conecta mejilla y ojo (draping completo).', tip: 'Esta capa es un velo: si se nota como mancha, retira con sponge.' },
+          { title: 'Fundir el centro', text: 'Revisa que no quede un corte entre manzana y sien. Difumina en círculos suaves solo en el borde.', tip: 'El drapeado bien hecho se ve como un rubor que "sube", no como dos zonas pegadas.' }
+        ] },
+      { id: 'eyeshadow_outer_v', title: 'Sombra en V externa', level: 'Intermedio', diagram: 'eyeshadow_outer_v', arTool: 'eyeshadow', mannequin: ['eyeshadow'],
+        steps: [
+          { title: 'Localiza la esquina externa', text: 'Con el ojo abierto, identifica el tercio externo del párpado (donde el lagrimal externo y el pliegue se encuentran). Ahí va el tono profundo.', tip: 'Si empiezas demasiado al centro, el ojo se ve más pequeño.' },
+          { title: 'Aplica en forma de V', text: 'Tono oscuro o medio-oscuro solo en esa esquina: un trazo hacia el pliegue y otro hacia la línea de pestañas, formando una V suave.', tip: 'Poca cantidad a toques; la V se construye, no se pinta de un golpe.' },
+          { title: 'Difumina hacia la cuenca', text: 'Con brocha limpia de difuminado, empuja el borde de la V hacia el centro del pliegue. El vértice externo puede quedar un poco más marcado.', tip: 'Si dejas un triángulo duro sin fundir, se ve cut crease accidental.' },
+          { title: 'Equilibra ambos ojos', text: 'Compara simetría con los ojos abiertos y la cabeza recta. Ajusta el ojo más suave, no intensifiques el más fuerte a ciegas.', tip: 'La V externa se juzga con el ojo abierto; cerrar el ojo engaña la posición.' }
+        ] },
+      { id: 'nose_contour', title: 'Contorno de nariz', level: 'Intermedio', diagram: 'nose_contour', arTool: 'contour', mannequin: ['contour'],
+        steps: [
+          { title: 'Define el puente', text: 'Dos líneas suaves a ambos lados del puente, desde cerca del entrecejo hasta antes de la punta. Producto mínimo.', tip: 'Líneas paralelas muy marcadas se leen como suciedad, no como sombra.' },
+          { title: 'Luz en el centro', text: 'Línea fina de iluminador o corrector claro solo en el centro del puente (opcional). Integra con el dedo a toques.', tip: 'Demasiada luz ensancha la nariz en foto y de cerca.' },
+          { title: 'Difumina los laterales', text: 'Con brocha pequeña o sponge, difumina las sombras hacia fuera un milímetro. No las bajes a las mejillas.', tip: 'Si el contorno llega a la mejilla, parece mancha de base oxidada.' },
+          { title: 'Revisa de frente y de perfil', text: 'El efecto debe notarse más en foto 3/4 que de frente. De frente solo un adelgazamiento sutil.', tip: 'Si de frente se ven dos rayas, sobra producto o falta difuminado.' }
+        ] },
+      { id: 'bronzer_zones', title: 'Bronzer (zonas de sol)', level: 'Esencial', diagram: 'bronzer_zones', arTool: 'contour', mannequin: ['contour'],
+        steps: [
+          { title: 'Piensa en el sol', text: 'El bronzer va donde el sol pegaría: parte alta de la frente, pómulos altos (no el hueco), laterales de la nariz y, si quieres, mandíbula suave.', tip: 'No es lo mismo que el contorno: el contorno va al hueco y a la sombra natural.' },
+          { title: 'Aplica en forma de 3', text: 'Gesto clásico: frente → pómulo → mandíbula en un "3" suave a cada lado. Capa ligera.', tip: 'Bronzer naranja en el hueco de la mejilla se ve sucio, no bronceado.' },
+          { title: 'Difumina hacia el cabello', text: 'Los bordes hacia la línea del pelo y hacia el cuello deben desaparecer. Sin corte de "máscara".', tip: 'Si hay línea en la mandíbula, integra con el cuello.' },
+          { title: 'Separa bronzer y contorno', text: 'Si usas ambos: contorno primero (hueco/mandíbula), bronzer después (zonas altas). No mezcles los dos productos en el mismo punto.', tip: 'Un solo producto no hace bien los dos trabajos a la vez.' }
+        ] },
+      { id: 'highlight_full', title: 'Iluminador en puntos altos', level: 'Esencial', diagram: 'highlight_points', arTool: 'highlight', mannequin: ['highlight'],
+        steps: [
+          { title: 'Elige 2 o 3 puntos', text: 'No hace falta iluminar todo. Prioriza: pómulos altos, y opcionalmente puente de nariz, arco de cupido o mentón.', tip: 'Iluminar cinco zonas a la vez aplana el rostro y parece grasa.' },
+          { title: 'Pómulo: parte más alta', text: 'Toque en el hueso del pómulo, donde pega la luz natural, no en el hueco ni demasiado hacia la nariz.', tip: 'Luz baja en la mejilla se confunde con brillo de piel grasa.' },
+          { title: 'Puente y mentón (opcional)', text: 'Línea fina en el puente (sin llegar a la punta) y punto mínimo en el centro del mentón si quieres más estructura.', tip: 'En fototipos altos evita iluminadores blanco-gris; mejor champagne, oro o cobrizo.' },
+          { title: 'Fundir, no espejo', text: 'Difumina el borde del iluminador para que sea un halo, no un parche glitter. Menos producto en día; un poco más de noche.', tip: 'Si se ve el borde del producto, sobra cantidad o falta difuminado.' }
+        ] },
+      { id: 'lip_liner_natural', title: 'Perfilado natural', level: 'Esencial', diagram: 'lip_liner_natural', arTool: 'lips', mannequin: ['lips'],
+        steps: [
+          { title: 'Sigue tu borde real', text: 'Traza justo sobre el borde natural del labio, sin salir ni quedarte corto — es la base de un perfilado limpio, distinto del overlining (que sí sale un poco a propósito).', tip: 'Perfilar "a ojo" sin mirar tu labio real da una forma que no es la tuya.' },
+          { title: 'Empieza por el arco de cupido', text: 'Define primero los dos picos del arco de cupido, luego une hacia las comisuras en dos trazos cortos.', tip: 'El arco marca la simetría; si sale torcido, todo el contorno se nota descompensado.' },
+          { title: 'Rellena ligeramente por dentro', text: 'Pasa el perfilador por dentro del labio a modo de base — ayuda a que el labial dure más y no se note el cambio de color si el labial se desgasta.', tip: 'Saltarse este paso es la razón más común de que el labial "desaparezca" del centro primero.' }
+        ] },
+      { id: 'lip_matte_layers', title: 'Aplicación mate en capas', level: 'Intermedio', diagram: 'lip_matte_layers', arTool: 'lips', mannequin: ['lips'],
+        steps: [
+          { title: 'Prepara el labio', text: 'Exfolia e hidrata antes de aplicar — un labial mate sobre un labio seco marca cada grieta.', tip: 'Sin esta base, el mate resalta la textura en vez de disimularla.' },
+          { title: 'Primera capa fina + papel', text: 'Aplica una capa fina, presiona un papel encima para sellar el exceso, y retíralo.', tip: 'Esto es lo que hace que un mate dure horas en vez de minutos.' },
+          { title: 'Segunda capa a toques', text: 'Aplica la segunda capa a toques con el aplicador o un pincel, sin arrastrar de un solo trazo grueso.', tip: 'Un trazo único y grueso seca de forma desigual y se agrieta antes.' }
+        ] }
+    ];
+
+    let techCurrent = null;
+    let techStep = 0;
+
+    function renderTechniquesList() {
+      const box = document.getElementById('techniquesList');
+      if (!box) return;
+      const done = eduState.completedTechniques.length;
+      const countEl = document.getElementById('techniquesCount');
+      if (countEl) countEl.textContent = `${done} de ${GESTURE_TECHNIQUES.length} completadas`;
+      box.innerHTML = GESTURE_TECHNIQUES.map(t => {
+        const isDone = eduState.completedTechniques.includes(t.id);
+        return `
+        <button type="button" class="tech-list-item" onclick="openTechnique('${t.id}')">
+          <span>${t.title}${isDone ? ' ✓' : ''}</span>
+          <span class="tech-meta">${isDone ? 'Completada' : t.level} · ${t.steps.length} pasos</span>
+        </button>
+      `; }).join('');
+    }
+    function openTechnique(id) {
+      techCurrent = GESTURE_TECHNIQUES.find(t => t.id === id);
+      if (!techCurrent) return;
+      techStep = 0;
+      document.getElementById('techEyebrow').textContent = techCurrent.level;
+      document.getElementById('techTitle').textContent = techCurrent.title;
+      document.getElementById('techSubtitle').textContent = techCurrent.steps.length + ' pasos · diagrama + práctica';
+      const arBtn = document.getElementById('techArBtn');
+      if (arBtn) arBtn.style.display = techCurrent.arTool ? '' : 'none';
+      // El toggle Bien/Mal solo aparece si esta técnica tiene los dos
+      // diagramas de comparación — no todas las 16 los tienen.
+      const toggle = document.getElementById('techResultToggle');
+      const hasVariant = !!TECH_RESULT_VARIANTS[techCurrent.id];
+      if (toggle) toggle.classList.toggle('hidden', !hasVariant);
+      setTechResult('good');
+      renderTechStep();
+      showScreen('technique-player');
+    }
+    function renderTechStep() {
+      if (!techCurrent) return;
+      const step = techCurrent.steps[techStep];
+      const total = techCurrent.steps.length;
+      document.getElementById('techStepNum').textContent = `Paso ${techStep + 1} de ${total}`;
+      document.getElementById('techStepTitle').textContent = step.title;
+      document.getElementById('techStepText').textContent = step.text;
+      document.getElementById('techStepTip').innerHTML = `<strong>Evita</strong><br>${step.tip}`;
+      updateTechDiagram(); // respeta el estado bien/mal actual
+      const dots = document.getElementById('techDots');
+      dots.innerHTML = techCurrent.steps.map((_, i) => `<span class="${i === techStep ? 'on' : ''}"></span>`).join('');
+      document.getElementById('techPrevBtn').disabled = techStep === 0;
+      const nextBtn = document.getElementById('techNextBtn');
+      nextBtn.textContent = techStep >= total - 1 ? 'Hecho' : 'Siguiente';
+    }
+    function techNextStep() {
+      if (!techCurrent) return;
+      if (techStep >= techCurrent.steps.length - 1) {
+        // Igual que las lecciones: XP + marca de progreso persistente,
+        // no solo un aviso que desaparece. +5 por paso ya se dio al
+        // avanzar; +20 al completar la técnica entera (una vez).
+        const alreadyDone = eduState.completedTechniques.includes(techCurrent.id);
+        if (!alreadyDone) {
+          eduState.completedTechniques.push(techCurrent.id);
+          saveEduState();
+          addXP(20);
+        }
+        showToast(alreadyDone ? 'Técnica repasada' : 'Técnica completada · +20 XP');
+        showScreen('techniques');
+        return;
+      }
+      techStep++;
+      addXP(5);
+      renderTechStep();
+    }
+    function techPrevStep() {
+      if (techStep <= 0) return;
+      techStep--;
+      renderTechStep();
+    }
+    function techOpenMannequin() {
+      showScreen('mannequin');
+      showToast('Practica las zonas en el maniquí');
+    }
+    function techOpenAR() {
+      if (!techCurrent?.arTool) return;
+      if (typeof setArTool === 'function') setArTool(techCurrent.arTool);
+      showScreen('ar');
+      showToast('Herramienta AR: ' + techCurrent.arTool);
+    }
+
     // ========== FACE MAP ==========
     function renderFaceMap() {
       const shape = profile?.face || 'ovalado';
@@ -4860,7 +5591,7 @@
       { term:'Retinol', def:'Derivado de la vitamina A. Renueva la piel y reduce arrugas y manchas.' }
     ];
 
-    let eduState = { currentLesson:0, currentStep:0, completedLessons:[], totalQuizzesCompleted:0, totalQuizScore:0, xp:0 };
+    let eduState = { currentLesson:0, currentStep:0, completedLessons:[], totalQuizzesCompleted:0, totalQuizScore:0, xp:0, completedTechniques:[] };
     // loadEduState()/saveEduState() ya están definidas arriba como
     // envoltorios del estado unificado (chromis_state) — no se
     // redeclaran aquí para evitar dos fuentes de verdad.
@@ -4962,6 +5693,31 @@
         </div>`;
     }
 
+    // Coincidencias genuinas entre pasos de lección y técnicas de
+    // colocación, elegidas a mano una por una (no por palabras
+    // compartidas: eso daba falsos positivos como "Aplicación de
+    // pestañas" enlazando con "Aplicación mate en capas" solo por la
+    // palabra "Aplicación"). Solo van aquí los pasos que son
+    // literalmente el mismo gesto que ya tiene Bien/Mal en Técnicas.
+    const LESSON_STEP_TECHNIQUE_LINK = {
+      '1-2': 'corrector_triangle',   // Base y corrección de color > Corrección de color · Ojeras
+      '2-0': 'contour_cheek',        // Contorno básico > Conceptos de contorno
+      '3-2': 'eyeshadow_lid',        // Ojos básicos > Sombra en párpado móvil
+      '4-0': 'brow_mapping',         // Cejas perfectas > Medición de cejas
+      '4-1': 'brow_strokes',         // Cejas perfectas > Relleno de cejas
+      '5-4': 'lip_overline',         // Labios básicos > Técnica Overlining
+      '6-0': 'contour_cheek',        // Contorno avanzado > Contorno 3D
+      '7-3': 'eyeliner_wing',        // Ojos intermedios > Delineado con rabillo
+      '9-0': 'lip_gradient',         // Labios intermedios > Efecto gradiente coreano
+      '9-1': 'lip_overline',         // Labios intermedios > Overlining profesional
+      '9-2': 'lip_gradient',         // Labios intermedios > Labio ombré
+      '13-0': 'eyeliner_line',       // Técnicas de delineado > Delineado con cinta
+      '13-1': 'eyeliner_wing',       // Técnicas de delineado > Delineado gráfico
+      '13-2': 'eyeliner_wing',       // Técnicas de delineado > Delineado para ojos caídos
+      '13-3': 'eyeliner_line',       // Técnicas de delineado > Delineado para ojos redondos
+      '13-4': 'eyeliner_line'        // Técnicas de delineado > Delineado para ojos almendrados
+    };
+
     function renderEduLesson(lessonId) {
       const lesson = EDU_LESSONS[lessonId];
       if (!lesson) return;
@@ -4976,7 +5732,9 @@
         `<div class="step-dot ${i === 0 ? 'active' : ''}" data-step="${i}" onclick="eduGoToStep(${i})">${i + 1}</div>`
       ).join('');
 
-      document.getElementById('stepsContainer').innerHTML = lesson.steps.map((step, i) => `
+      document.getElementById('stepsContainer').innerHTML = lesson.steps.map((step, i) => {
+        const techId = LESSON_STEP_TECHNIQUE_LINK[`${lessonId}-${i}`];
+        return `
         <div class="step-content ${i === 0 ? 'active' : ''}" data-step="${i}">
           <h3>${step.title}</h3>
           ${eduRenderStepDiagram(eduInferZones(step))}
@@ -4995,8 +5753,9 @@
             <div class="timer-display"><span id="timerDisplay_${i}">${String(Math.floor(step.timer/60)).padStart(2,'0')}:${String(step.timer%60).padStart(2,'0')}</span></div>
             <button class="btn btn-secondary btn-sm" onclick="eduStartTimer(${step.timer}, 'timerDisplay_${i}')">Iniciar temporizador · ${step.timer}s</button>
           ` : ''}
+          ${techId ? `<button class="btn btn-secondary btn-sm mt-1" onclick="openTechnique('${techId}')">Ver comparación Bien/Mal →</button>` : ''}
         </div>
-      `).join('');
+      `; }).join('');
 
       document.getElementById('prevBtn').disabled = true;
       const nextBtn = document.getElementById('nextBtn');
