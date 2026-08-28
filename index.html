@@ -784,6 +784,7 @@
         <span class="level-badge" id="levelBadge">Principiante</span>
       </div>
       <p class="muted mb-2"><span id="stepCounter">1/6</span> · toca los círculos para moverte entre pasos ya vistos</p>
+      <p class="muted" id="lessonDurationNote" style="font-size:0.76rem;margin-bottom:8px"></p>
 
       <div class="lesson-progress" id="lessonProgress"></div>
       <div id="stepsContainer"></div>
@@ -848,7 +849,7 @@
         <span class="eyebrow">Explora por zona</span>
         <h3>Todas las lecciones</h3>
         <p class="muted" style="font-size:0.85rem;margin-bottom:10px"><span id="totalLessonsCount">22</span> lecciones · <span id="completedLessonsCount">0</span> completadas · entra directamente a cualquiera, sin desbloqueos</p>
-        <p class="muted" style="font-size:0.76rem;margin-bottom:10px">"Aplicación" = tiempo estimado de hacer la técnica con brocha/dedos. "Espera" = solo los minutos de "dejar actuar" un producto — son cosas distintas, no se suman entre sí.</p>
+        <p class="muted" style="font-size:0.76rem;margin-bottom:10px">"Aplicación" = tiempo medio orientativo de hacer la técnica con brocha/dedos — varía según tu práctica, no es una medición exacta. "Espera" = solo los minutos reales de "dejar actuar" un producto — son cosas distintas, no se suman entre sí.</p>
         <div id="lessonList"></div>
       </div>
     </section>
@@ -5220,12 +5221,12 @@
     const EDU_LESSONS = [
       { id:0, category:'Piel', title:'Preparación de la piel', level:'principiante', levelName:'Principiante', duration:'15 min',
         steps:[
-          { title:'Limpieza profunda', desc:'Elimina impurezas y exceso de sebo. Usa agua tibia y masajea 60s.', tips:['Usa limpiador según tu tipo de piel','Agua tibia, no caliente','Enjuaga con agua fría'], timer:60 },
-          { title:'Hidratación', desc:'Aplica hidratante y espera 5 minutos antes de la base.', tips:['Hidratante para tu tipo de piel','Aplica con movimientos ascendentes','Deja absorber 5 min'], timer:30 },
-          { title:'Prebase', desc:'Aplica prebase según tu necesidad: matificante o iluminadora.', tips:['Matificante en zona T','Iluminadora en pómulos','No mezcles con la base'], timer:20 },
-          { title:'Protección solar', desc:'El SPF es esencial, incluso en días nublados.', tips:['SPF 30+ mínimo','Aplica 15 min antes de salir','Reaplica cada 2h'], timer:15 },
-          { title:'Preparación de labios', desc:'Exfolia e hidrata los labios para un acabado perfecto.', tips:['Exfoliante de azúcar','Bálsamo hidratante','Deja actuar 5 min'], timer:30 },
-          { title:'Preparación de ojos', desc:'Aplica prebase de ojos para que la sombra dure más.', tips:['Prebase en todo el párpado','Difumina con el dedo','Espera 30s a que seque'], timer:15 }
+          { title:'Limpieza profunda', desc:'Elimina impurezas y exceso de sebo. Usa agua tibia y masajea 60s.', tips:['Usa limpiador según tu tipo de piel','Agua tibia, no caliente','Enjuaga con agua fría'] },
+          { title:'Hidratación', desc:'Aplica hidratante y espera 5 minutos antes de la base.', tips:['Hidratante para tu tipo de piel','Aplica con movimientos ascendentes','Deja absorber 5 min'], timer:300 },
+          { title:'Prebase', desc:'Aplica prebase según tu necesidad: matificante o iluminadora.', tips:['Matificante en zona T','Iluminadora en pómulos','No mezcles con la base'] },
+          { title:'Protección solar', desc:'El SPF es esencial, incluso en días nublados.', tips:['SPF 30+ mínimo','Aplica 15 min antes de salir','Reaplica cada 2h'] },
+          { title:'Preparación de labios', desc:'Exfolia e hidrata los labios para un acabado perfecto.', tips:['Exfoliante de azúcar','Bálsamo hidratante','Deja actuar 5 min'], timer:300 },
+          { title:'Preparación de ojos', desc:'Aplica prebase de ojos para que la sombra dure más.', tips:['Prebase en todo el párpado','Difumina con el dedo','Espera 30s a que seque'], timer:30 }
         ],
         quiz:[
           { q:'¿Qué temperatura de agua es mejor para limpiar el rostro?', options:['Agua caliente','Agua tibia','Agua fría','Agua helada'], correct:1 },
@@ -5234,12 +5235,12 @@
         ] },
       { id:1, category:'Piel', title:'Base y corrección de color', level:'principiante', levelName:'Principiante', duration:'20 min',
         steps:[
-          { title:'Elección de base', desc:'Elige la base según tu tipo de piel y subtono.', tips:['Piel grasa → mate','Piel seca → dewy','Prueba en la mandíbula'], timer:30 },
-          { title:'Corrección de color · Rojeces', desc:'Usa corrector verde para neutralizar rojeces.', tips:['Aplica solo en la rojez','Difumina los bordes','No mezcles con la base'], timer:20 },
-          { title:'Corrección de color · Ojeras', desc:'Usa corrector durazno/naranja para ojeras moradas.', tips:['Para piel clara → durazno','Para piel oscura → naranja','Aplica en V invertida'], timer:20 },
-          { title:'Corrección de color · Manchas', desc:'Usa corrector amarillo o lila según la mancha.', tips:['Amarillo → moratones','Lila → manchas amarillas','Difumina bien'], timer:20 },
-          { title:'Aplicación de base', desc:'Aplica la base con esponja húmeda para efecto natural.', tips:['Humedecer la esponja','Golpecitos, no arrastres','De menos a más'], timer:45 },
-          { title:'Fijación de base', desc:'Sella con polvo translúcido en zona T.', tips:['Polvo suelto','Brocha grande','Movimientos suaves'], timer:15 }
+          { title:'Elección de base', desc:'Elige la base según tu tipo de piel y subtono.', tips:['Piel grasa → mate','Piel seca → dewy','Prueba en la mandíbula'] },
+          { title:'Corrección de color · Rojeces', desc:'Usa corrector verde para neutralizar rojeces.', tips:['Aplica solo en la rojez','Difumina los bordes','No mezcles con la base'] },
+          { title:'Corrección de color · Ojeras', desc:'Usa corrector durazno/naranja para ojeras moradas.', tips:['Para piel clara → durazno','Para piel oscura → naranja','Aplica en V invertida'] },
+          { title:'Corrección de color · Manchas', desc:'Usa corrector amarillo o lila según la mancha.', tips:['Amarillo → moratones','Lila → manchas amarillas','Difumina bien'] },
+          { title:'Aplicación de base', desc:'Aplica la base con esponja húmeda para efecto natural.', tips:['Humedecer la esponja','Golpecitos, no arrastres','De menos a más'] },
+          { title:'Fijación de base', desc:'Sella con polvo translúcido en zona T.', tips:['Polvo suelto','Brocha grande','Movimientos suaves'] }
         ],
         quiz:[
           { q:'¿Qué color de corrector neutraliza las rojeces?', options:['Durazno','Verde','Amarillo','Lila'], correct:1 },
@@ -5248,12 +5249,12 @@
         ] },
       { id:2, category:'Contorno e iluminación', title:'Contorno básico', level:'principiante', levelName:'Principiante', duration:'15 min',
         steps:[
-          { title:'Conceptos de contorno', desc:'El contorno crea sombras para definir el rostro.', tips:['Usa 2 tonos más oscuro','Difumina siempre','Menos es más'], timer:20 },
-          { title:'Contorno para rostro redondo', desc:'Aplica en laterales de mandíbula y bajo pómulos.', tips:['Desde la oreja hacia el centro','No bajes del centro del ojo','Difumina hacia abajo'], timer:30 },
-          { title:'Contorno para rostro alargado', desc:'Aplica en frente y barbilla horizontalmente.', tips:['Acorta visualmente','Líneas horizontales','Difumina bien'], timer:30 },
-          { title:'Contorno para rostro cuadrado', desc:'Aplica en esquinas de la mandíbula.', tips:['Suaviza ángulos','Movimientos circulares','Mezcla con bronzer'], timer:30 },
-          { title:'Contorno para rostro ovalado', desc:'Contorneo sutil bajo los pómulos.', tips:['El más equilibrado','Poco producto','Solo para definir'], timer:25 },
-          { title:'Difuminado profesional', desc:'Difumina con brocha o esponja para un acabado natural.', tips:['Movimientos circulares','Sin líneas duras','Practica mucho'], timer:20 }
+          { title:'Conceptos de contorno', desc:'El contorno crea sombras para definir el rostro.', tips:['Usa 2 tonos más oscuro','Difumina siempre','Menos es más'] },
+          { title:'Contorno para rostro redondo', desc:'Aplica en laterales de mandíbula y bajo pómulos.', tips:['Desde la oreja hacia el centro','No bajes del centro del ojo','Difumina hacia abajo'] },
+          { title:'Contorno para rostro alargado', desc:'Aplica en frente y barbilla horizontalmente.', tips:['Acorta visualmente','Líneas horizontales','Difumina bien'] },
+          { title:'Contorno para rostro cuadrado', desc:'Aplica en esquinas de la mandíbula.', tips:['Suaviza ángulos','Movimientos circulares','Mezcla con bronzer'] },
+          { title:'Contorno para rostro ovalado', desc:'Contorneo sutil bajo los pómulos.', tips:['El más equilibrado','Poco producto','Solo para definir'] },
+          { title:'Difuminado profesional', desc:'Difumina con brocha o esponja para un acabado natural.', tips:['Movimientos circulares','Sin líneas duras','Practica mucho'] }
         ],
         quiz:[
           { q:'¿Cuántos tonos más oscuro se recomienda usar para contornear?', options:['1 tono','2 tonos','3 tonos','4 tonos'], correct:1 },
@@ -5262,11 +5263,11 @@
         ] },
       { id:3, category:'Ojos', title:'Ojos básicos', level:'principiante', levelName:'Principiante', duration:'18 min',
         steps:[
-          { title:'Preparación del párpado', desc:'Aplica prebase de ojos para fijar la sombra.', tips:['Prebase en todo el párpado','Difumina con el dedo','Deja secar 30s'], timer:15 },
-          { title:'Sombra de transición', desc:'Aplica un tono mate intermedio en el pliegue.', tips:['Tono entre tu piel y la sombra oscura','Brocha fluffy','Movimientos de pestañeo'], timer:30 },
-          { title:'Sombra en párpado móvil', desc:'Aplica el color principal en el párpado móvil.', tips:['Tono medio','Brocha plana','Desde la raíz hacia arriba'], timer:30 },
-          { title:'Oscurecer raíz de pestañas', desc:'Aplica sombra oscura en la raíz de las pestañas.', tips:['Pincel pequeño','Línea fina','Difumina ligeramente'], timer:25 },
-          { title:'Highlight en arco de ceja', desc:'Aplica iluminador bajo la ceja para levantar la mirada.', tips:['Tono claro mate','Solo en el arco','Difumina bien'], timer:20 },
+          { title:'Preparación del párpado', desc:'Aplica prebase de ojos para fijar la sombra.', tips:['Prebase en todo el párpado','Difumina con el dedo','Deja secar 30s'], timer:30 },
+          { title:'Sombra de transición', desc:'Aplica un tono mate intermedio en el pliegue.', tips:['Tono entre tu piel y la sombra oscura','Brocha fluffy','Movimientos de pestañeo'] },
+          { title:'Sombra en párpado móvil', desc:'Aplica el color principal en el párpado móvil.', tips:['Tono medio','Brocha plana','Desde la raíz hacia arriba'] },
+          { title:'Oscurecer raíz de pestañas', desc:'Aplica sombra oscura en la raíz de las pestañas.', tips:['Pincel pequeño','Línea fina','Difumina ligeramente'] },
+          { title:'Highlight en arco de ceja', desc:'Aplica iluminador bajo la ceja para levantar la mirada.', tips:['Tono claro mate','Solo en el arco','Difumina bien'] },
           { title:'Máscara de pestañas', desc:'Aplica máscara desde la raíz hacia las puntas.', tips:['Movimiento zigzag','Dos capas','Espera a que seque entre capas'], timer:20 }
         ],
         quiz:[
@@ -5276,12 +5277,12 @@
         ] },
       { id:4, category:'Cejas', title:'Cejas perfectas', level:'principiante', levelName:'Principiante', duration:'12 min',
         steps:[
-          { title:'Medición de cejas', desc:'Mide dónde deben empezar, arquearse y terminar.', tips:['Inicio: alineado con el centro de la nariz','Arco: alineado con el iris','Final: alineado con la esquinita del ojo'], timer:25 },
-          { title:'Relleno de cejas', desc:'Rellena con trazos pequeños y ligeros.', tips:['Lápiz o pomada','Trazos como vellos','Más intenso en el arco'], timer:35 },
-          { title:'Difuminado de cejas', desc:'Difumina con un cepillo para un acabado natural.', tips:['Cepillo de cejas','Movimientos hacia arriba','No difumines demasiado'], timer:15 },
+          { title:'Medición de cejas', desc:'Mide dónde deben empezar, arquearse y terminar.', tips:['Inicio: alineado con el centro de la nariz','Arco: alineado con el iris','Final: alineado con la esquinita del ojo'] },
+          { title:'Relleno de cejas', desc:'Rellena con trazos pequeños y ligeros.', tips:['Lápiz o pomada','Trazos como vellos','Más intenso en el arco'] },
+          { title:'Difuminado de cejas', desc:'Difumina con un cepillo para un acabado natural.', tips:['Cepillo de cejas','Movimientos hacia arriba','No difumines demasiado'] },
           { title:'Fijación de cejas', desc:'Aplica gel fijador para mantener la forma todo el día.', tips:['Gel transparente','Cepilla hacia arriba','Espera a que seque'], timer:15 },
-          { title:'Técnica Soap Brows', desc:'Usa jabón de glicerina para cejas laminadas.', tips:['Jabón de glicerina','Cepilla hacia arriba','Recorta el exceso'], timer:20 },
-          { title:'Corrección de cejas', desc:'Corrige imperfecciones con corrector.', tips:['Corrector en los bordes','Difumina con esponja','Deja la ceja definida'], timer:15 }
+          { title:'Técnica Soap Brows', desc:'Usa jabón de glicerina para cejas laminadas.', tips:['Jabón de glicerina','Cepilla hacia arriba','Recorta el exceso'] },
+          { title:'Corrección de cejas', desc:'Corrige imperfecciones con corrector.', tips:['Corrector en los bordes','Difumina con esponja','Deja la ceja definida'] }
         ],
         quiz:[
           { q:'¿Dónde debe empezar la ceja?', options:['Alineado con el centro de la nariz','Alineado con el ojo','Alineado con la oreja','Donde quieras'], correct:0 },
@@ -5290,12 +5291,12 @@
         ] },
       { id:5, category:'Labios', title:'Labios básicos', level:'principiante', levelName:'Principiante', duration:'10 min',
         steps:[
-          { title:'Exfoliación de labios', desc:'Elimina células muertas para un acabado suave.', tips:['Exfoliante de azúcar','Movimientos suaves','Enjuaga con agua'], timer:20 },
-          { title:'Hidratación de labios', desc:'Aplica bálsamo y espera a que se absorba.', tips:['Bálsamo nutritivo','Deja actuar 3 min','Retira el exceso'], timer:25 },
-          { title:'Perfilado de labios', desc:'Perfila siguiendo el borde natural de los labios.', tips:['Perfilador del tono del labial','Trazo continuo','No salgas del borde'], timer:25 },
-          { title:'Aplicación de labial', desc:'Aplica el labial desde el centro hacia los bordes.', tips:['Lápiz o brocha','De menos a más','Puedes usar el dedo'], timer:20 },
-          { title:'Técnica Overlining', desc:'Perfila 1-2 mm por fuera solo en el centro.', tips:['Solo en el centro','No alargues las comisuras','Difumina el borde'], timer:20 },
-          { title:'Fijación de labial', desc:'Sella el labial para que dure más tiempo.', tips:['Papel sobre los labios','Polvos translúcidos','Aplica otra capa'], timer:15 }
+          { title:'Exfoliación de labios', desc:'Elimina células muertas para un acabado suave.', tips:['Exfoliante de azúcar','Movimientos suaves','Enjuaga con agua'] },
+          { title:'Hidratación de labios', desc:'Aplica bálsamo y espera a que se absorba.', tips:['Bálsamo nutritivo','Deja actuar 3 min','Retira el exceso'], timer:180 },
+          { title:'Perfilado de labios', desc:'Perfila siguiendo el borde natural de los labios.', tips:['Perfilador del tono del labial','Trazo continuo','No salgas del borde'] },
+          { title:'Aplicación de labial', desc:'Aplica el labial desde el centro hacia los bordes.', tips:['Lápiz o brocha','De menos a más','Puedes usar el dedo'] },
+          { title:'Técnica Overlining', desc:'Perfila 1-2 mm por fuera solo en el centro.', tips:['Solo en el centro','No alargues las comisuras','Difumina el borde'] },
+          { title:'Fijación de labial', desc:'Sella el labial para que dure más tiempo.', tips:['Papel sobre los labios','Polvos translúcidos','Aplica otra capa'] }
         ],
         quiz:[
           { q:'¿Qué es el Overlining?', options:['Perfilar por fuera del borde','Perfilar por dentro del borde','No perfilar','Perfilar solo el centro'], correct:0 },
@@ -5304,12 +5305,12 @@
         ] },
       { id:6, category:'Contorno e iluminación', title:'Contorno avanzado', level:'intermedio', levelName:'Intermedio', duration:'25 min',
         steps:[
-          { title:'Contorno 3D', desc:'Crea profundidad con tres tonos: claro, medio y oscuro.', tips:['Claro en puntos altos','Medio en transición','Oscuro en sombras'], timer:30 },
-          { title:'Strobing', desc:'Iluminación estratégica sin contorno.', tips:['Puntos altos del rostro','Iluminador líquido','Efecto piel de vidrio'], timer:25 },
-          { title:'Baking', desc:'Sellado con polvo para máxima duración.', tips:['Debajo de los ojos','Zona T','Deja actuar 10 min'], timer:35 },
-          { title:'Contorno de nariz', desc:'Afina la nariz con sombras estratégicas.', tips:['Líneas laterales','Difumina hacia el centro','No llegues a la punta'], timer:25 },
-          { title:'Contorno de frente', desc:'Define la línea del cabello.', tips:['A lo largo de la línea del cabello','Difumina hacia abajo','No muy intenso'], timer:20 },
-          { title:'Contorno de mandíbula', desc:'Define la mandíbula para un rostro más estilizado.', tips:['Desde la oreja hacia el centro','Difumina hacia abajo','Menos es más'], timer:20 }
+          { title:'Contorno 3D', desc:'Crea profundidad con tres tonos: claro, medio y oscuro.', tips:['Claro en puntos altos','Medio en transición','Oscuro en sombras'] },
+          { title:'Strobing', desc:'Iluminación estratégica sin contorno.', tips:['Puntos altos del rostro','Iluminador líquido','Efecto piel de vidrio'] },
+          { title:'Baking', desc:'Sellado con polvo para máxima duración.', tips:['Debajo de los ojos','Zona T','Deja actuar 10 min'], timer:600 },
+          { title:'Contorno de nariz', desc:'Afina la nariz con sombras estratégicas.', tips:['Líneas laterales','Difumina hacia el centro','No llegues a la punta'] },
+          { title:'Contorno de frente', desc:'Define la línea del cabello.', tips:['A lo largo de la línea del cabello','Difumina hacia abajo','No muy intenso'] },
+          { title:'Contorno de mandíbula', desc:'Define la mandíbula para un rostro más estilizado.', tips:['Desde la oreja hacia el centro','Difumina hacia abajo','Menos es más'] }
         ],
         quiz:[
           { q:'¿Qué técnica usa solo iluminador sin contorno?', options:['Baking','Strobing','Cut-crease','Soap Brows'], correct:1 },
@@ -5318,12 +5319,12 @@
         ] },
       { id:7, category:'Ojos', title:'Ojos intermedios', level:'intermedio', levelName:'Intermedio', duration:'25 min',
         steps:[
-          { title:'Smokey eye clásico', desc:'Ahumado perfecto con degradado de negros.', tips:['Oscuro en raíz','Difumina hacia arriba','Forma de V'], timer:40 },
-          { title:'Cut-crease', desc:'Corte en el pliegue para ojos definidos.', tips:['Sombra oscura en pliegue','Corte con corrector','Sombra clara en párpado'], timer:35 },
-          { title:'Ojo ahumado en tonos cálidos', desc:'Smokey con marrones y cobres.', tips:['Marrón oscuro en raíz','Cobre en el centro','Difumina bien'], timer:35 },
-          { title:'Delineado con rabillo', desc:'Delineado perfecto con rabillo elevado.', tips:['Cinta adhesiva para guía','Ángulo hacia la sien','Trazo fino a grueso'], timer:30 },
-          { title:'Efecto ojos grandes', desc:'Técnica para agrandar la mirada.', tips:['Delinea la línea de agua con nude','Highlight en lagrimal','Pestañas en V'], timer:25 },
-          { title:'Corrección de ojos caídos', desc:'Levanta la mirada con sombras estratégicas.', tips:['Difumina hacia arriba','Eleva el rabillo','No bajes la sombra'], timer:30 }
+          { title:'Smokey eye clásico', desc:'Ahumado perfecto con degradado de negros.', tips:['Oscuro en raíz','Difumina hacia arriba','Forma de V'] },
+          { title:'Cut-crease', desc:'Corte en el pliegue para ojos definidos.', tips:['Sombra oscura en pliegue','Corte con corrector','Sombra clara en párpado'] },
+          { title:'Ojo ahumado en tonos cálidos', desc:'Smokey con marrones y cobres.', tips:['Marrón oscuro en raíz','Cobre en el centro','Difumina bien'] },
+          { title:'Delineado con rabillo', desc:'Delineado perfecto con rabillo elevado.', tips:['Cinta adhesiva para guía','Ángulo hacia la sien','Trazo fino a grueso'] },
+          { title:'Efecto ojos grandes', desc:'Técnica para agrandar la mirada.', tips:['Delinea la línea de agua con nude','Highlight en lagrimal','Pestañas en V'] },
+          { title:'Corrección de ojos caídos', desc:'Levanta la mirada con sombras estratégicas.', tips:['Difumina hacia arriba','Eleva el rabillo','No bajes la sombra'] }
         ],
         quiz:[
           { q:'¿Qué técnica crea un "corte" en el pliegue del ojo?', options:['Smokey','Cut-crease','Strobing','Baking'], correct:1 },
@@ -5332,12 +5333,12 @@
         ] },
       { id:8, category:'Contorno e iluminación', title:'Técnicas de iluminación', level:'intermedio', levelName:'Intermedio', duration:'20 min',
         steps:[
-          { title:'Strobing avanzado', desc:'Iluminación estratégica con diferentes texturas.', tips:['Líquido en puntos altos','Polvo para sellar','Cremoso para efecto húmedo'], timer:30 },
-          { title:'Highlight en pómulos', desc:'Resalta los pómulos con iluminador.', tips:['En el punto más alto','Difumina hacia los lados','Usa el dedo para mayor control'], timer:25 },
-          { title:'Highlight en arco de cupido', desc:'Define y da volumen a los labios.', tips:['Solo en el arco','Toque sutil','Difumina bien'], timer:20 },
-          { title:'Highlight en lagrimal', desc:'Abre la mirada con iluminador en el lagrimal.', tips:['Toque pequeño','No te pases','Mezcla con la sombra'], timer:20 },
-          { title:'Efecto "piel de vidrio"', desc:'Piel jugosa y luminosa.', tips:['Capas finas de iluminador','Sin polvo','Hidratación intensa'], timer:25 },
-          { title:'Iluminación para fotografía', desc:'Maquillaje fotogénico.', tips:['Menos es más','Evita SPF con flash','Polvo de luz'], timer:20 }
+          { title:'Strobing avanzado', desc:'Iluminación estratégica con diferentes texturas.', tips:['Líquido en puntos altos','Polvo para sellar','Cremoso para efecto húmedo'] },
+          { title:'Highlight en pómulos', desc:'Resalta los pómulos con iluminador.', tips:['En el punto más alto','Difumina hacia los lados','Usa el dedo para mayor control'] },
+          { title:'Highlight en arco de cupido', desc:'Define y da volumen a los labios.', tips:['Solo en el arco','Toque sutil','Difumina bien'] },
+          { title:'Highlight en lagrimal', desc:'Abre la mirada con iluminador en el lagrimal.', tips:['Toque pequeño','No te pases','Mezcla con la sombra'] },
+          { title:'Efecto "piel de vidrio"', desc:'Piel jugosa y luminosa.', tips:['Capas finas de iluminador','Sin polvo','Hidratación intensa'] },
+          { title:'Iluminación para fotografía', desc:'Maquillaje fotogénico.', tips:['Menos es más','Evita SPF con flash','Polvo de luz'] }
         ],
         quiz:[
           { q:'¿Qué efecto busca el Strobing?', options:['Piel mate','Piel de vidrio','Piel bronceada','Piel cubierta'], correct:1 },
@@ -5346,12 +5347,12 @@
         ] },
       { id:9, category:'Labios', title:'Labios intermedios', level:'intermedio', levelName:'Intermedio', duration:'18 min',
         steps:[
-          { title:'Efecto gradiente coreano', desc:'Degradado de color en los labios.', tips:['Color en el centro','Difumina hacia los bordes','Efecto besado'], timer:25 },
-          { title:'Overlining profesional', desc:'Da volumen sin parecer exagerado.', tips:['Solo en el centro','1-2 mm por fuera','Difumina el borde'], timer:25 },
-          { title:'Labio ombré', desc:'Dos tonos de labial para un efecto degradado.', tips:['Claro en el centro','Oscuro en los bordes','Difumina la transición'], timer:30 },
-          { title:'Labio mate perfecto', desc:'Labial mate de larga duración.', tips:['Perfila primero','Aplica con brocha','Sella con papel'], timer:25 },
-          { title:'Efecto labios jugosos', desc:'Labios con acabado húmedo y voluminoso.', tips:['Gloss en el centro','Iluminador en el arco','No sobrecargues'], timer:20 },
-          { title:'Labios para fotografía', desc:'Labios fotogénicos.', tips:['Mate para flash','Evita brillos excesivos','Define bien el borde'], timer:20 }
+          { title:'Efecto gradiente coreano', desc:'Degradado de color en los labios.', tips:['Color en el centro','Difumina hacia los bordes','Efecto besado'] },
+          { title:'Overlining profesional', desc:'Da volumen sin parecer exagerado.', tips:['Solo en el centro','1-2 mm por fuera','Difumina el borde'] },
+          { title:'Labio ombré', desc:'Dos tonos de labial para un efecto degradado.', tips:['Claro en el centro','Oscuro en los bordes','Difumina la transición'] },
+          { title:'Labio mate perfecto', desc:'Labial mate de larga duración.', tips:['Perfila primero','Aplica con brocha','Sella con papel'] },
+          { title:'Efecto labios jugosos', desc:'Labios con acabado húmedo y voluminoso.', tips:['Gloss en el centro','Iluminador en el arco','No sobrecargues'] },
+          { title:'Labios para fotografía', desc:'Labios fotogénicos.', tips:['Mate para flash','Evita brillos excesivos','Define bien el borde'] }
         ],
         quiz:[
           { q:'¿Qué técnica coreana crea un efecto "besado" en los labios?', options:['Overlining','Gradiente coreano','Ombré','Mate'], correct:1 },
@@ -5360,12 +5361,12 @@
         ] },
       { id:10, category:'Piel', title:'Técnicas de fijación', level:'intermedio', levelName:'Intermedio', duration:'15 min',
         steps:[
-          { title:'Baking avanzado', desc:'Sellado con polvo para máxima duración.', tips:['Polvo translúcido','Deja actuar 10 min','Retira con brocha abanico'], timer:35 },
-          { title:'Fijación en capas', desc:'Spray fijador en diferentes capas del maquillaje.', tips:['Antes de la base','Después del corrector','Al finalizar'], timer:25 },
-          { title:'Polvo de luz', desc:'Ilumina y fija al mismo tiempo.', tips:['Con brocha grande','En puntos altos','Movimientos suaves'], timer:20 },
-          { title:'Spray fijador casero', desc:'Prepara tu propio spray fijador.', tips:['Agua + glicerina','Proporción 3:1','Añade aceite esencial'], timer:15 },
-          { title:'Fijación para piel grasa', desc:'Técnicas específicas para piel grasa.', tips:['Primer matificante','Polvo en T','Spray con alcohol'], timer:20 },
-          { title:'Fijación para piel seca', desc:'Técnicas específicas para piel seca.', tips:['Sin polvo en mejillas','Spray hidratante','Base dewy'], timer:20 }
+          { title:'Baking avanzado', desc:'Sellado con polvo para máxima duración.', tips:['Polvo translúcido','Deja actuar 10 min','Retira con brocha abanico'], timer:600 },
+          { title:'Fijación en capas', desc:'Spray fijador en diferentes capas del maquillaje.', tips:['Antes de la base','Después del corrector','Al finalizar'] },
+          { title:'Polvo de luz', desc:'Ilumina y fija al mismo tiempo.', tips:['Con brocha grande','En puntos altos','Movimientos suaves'] },
+          { title:'Spray fijador casero', desc:'Prepara tu propio spray fijador.', tips:['Agua + glicerina','Proporción 3:1','Añade aceite esencial'] },
+          { title:'Fijación para piel grasa', desc:'Técnicas específicas para piel grasa.', tips:['Primer matificante','Polvo en T','Spray con alcohol'] },
+          { title:'Fijación para piel seca', desc:'Técnicas específicas para piel seca.', tips:['Sin polvo en mejillas','Spray hidratante','Base dewy'] }
         ],
         quiz:[
           { q:'¿Cuánto tiempo se deja actuar el polvo en el Baking?', options:['3 minutos','5 minutos','10 minutos','15 minutos'], correct:2 },
@@ -5374,12 +5375,12 @@
         ] },
       { id:11, category:'Color y teoría', title:'Colorimetría aplicada', level:'intermedio', levelName:'Intermedio', duration:'20 min',
         steps:[
-          { title:'Círculo cromático', desc:'Entiende la teoría del color aplicada al maquillaje.', tips:['Colores opuestos se neutralizan','Complementarios potencian','Análogos armonizan'], timer:30 },
-          { title:'Subtono de piel', desc:'Identifica tu subtono para elegir los colores correctos.', tips:['Cálido → dorados','Frío → plateados','Neutro → ambos'], timer:25 },
-          { title:'Paleta por subtono', desc:'Elige sombras según tu subtono.', tips:['Cálido → tierra, cobre','Frío → rosas, lilas','Oliva → verdes, berenjenas'], timer:25 },
-          { title:'Corrección de color avanzada', desc:'Neutraliza imperfecciones con color.', tips:['Verde → rojeces','Durazno → ojeras','Amarillo → moratones','Lila → manchas'], timer:25 },
-          { title:'Color de ojos y sombras', desc:'Elige sombras que potencien el color de tus ojos.', tips:['Ojos marrones → morados','Ojos verdes → cobres','Ojos azules → naranjas'], timer:20 },
-          { title:'Color de labios y piel', desc:'Elige el tono de labial según tu piel.', tips:['Piel clara → rosas','Piel media → rojos','Piel oscura → vinos'], timer:20 }
+          { title:'Círculo cromático', desc:'Entiende la teoría del color aplicada al maquillaje.', tips:['Colores opuestos se neutralizan','Complementarios potencian','Análogos armonizan'] },
+          { title:'Subtono de piel', desc:'Identifica tu subtono para elegir los colores correctos.', tips:['Cálido → dorados','Frío → plateados','Neutro → ambos'] },
+          { title:'Paleta por subtono', desc:'Elige sombras según tu subtono.', tips:['Cálido → tierra, cobre','Frío → rosas, lilas','Oliva → verdes, berenjenas'] },
+          { title:'Corrección de color avanzada', desc:'Neutraliza imperfecciones con color.', tips:['Verde → rojeces','Durazno → ojeras','Amarillo → moratones','Lila → manchas'] },
+          { title:'Color de ojos y sombras', desc:'Elige sombras que potencien el color de tus ojos.', tips:['Ojos marrones → morados','Ojos verdes → cobres','Ojos azules → naranjas'] },
+          { title:'Color de labios y piel', desc:'Elige el tono de labial según tu piel.', tips:['Piel clara → rosas','Piel media → rojos','Piel oscura → vinos'] }
         ],
         quiz:[
           { q:'¿Qué color neutraliza las rojeces?', options:['Durazno','Verde','Amarillo','Lila'], correct:1 },
@@ -5388,12 +5389,12 @@
         ] },
       { id:12, category:'Ojos', title:'Smokey eye profesional', level:'avanzado', levelName:'Avanzado', duration:'30 min',
         steps:[
-          { title:'Preparación para Smokey', desc:'Prebase y base de sombra para máxima duración.', tips:['Prebase de ojos','Base de sombra en crema','Sella con polvo translúcido'], timer:20 },
-          { title:'Técnica de la V invertida', desc:'Crea profundidad con la técnica de la V.', tips:['Oscuro en V externa','Medio en el pliegue','Claro en el centro'], timer:35 },
-          { title:'Degradado perfecto', desc:'Difuminado sin parches.', tips:['Brochas de diferentes tamaños','Movimientos de pestañeo','Capas finas'], timer:30 },
-          { title:'Smokey con colores', desc:'Smokey en tonos azules, verdes o morados.', tips:['Oscuro en raíz','Medio en pliegue','Claro en arco de ceja'], timer:35 },
-          { title:'Smokey para ojos caídos', desc:'Levanta la mirada con la técnica adecuada.', tips:['Difumina hacia arriba','No bajes la sombra','Eleva el rabillo'], timer:30 },
-          { title:'Smokey para ojos pequeños', desc:'Abre la mirada con colores claros en el centro.', tips:['Claro en el centro','Oscuro en los bordes','Highlight en lagrimal'], timer:30 }
+          { title:'Preparación para Smokey', desc:'Prebase y base de sombra para máxima duración.', tips:['Prebase de ojos','Base de sombra en crema','Sella con polvo translúcido'] },
+          { title:'Técnica de la V invertida', desc:'Crea profundidad con la técnica de la V.', tips:['Oscuro en V externa','Medio en el pliegue','Claro en el centro'] },
+          { title:'Degradado perfecto', desc:'Difuminado sin parches.', tips:['Brochas de diferentes tamaños','Movimientos de pestañeo','Capas finas'] },
+          { title:'Smokey con colores', desc:'Smokey en tonos azules, verdes o morados.', tips:['Oscuro en raíz','Medio en pliegue','Claro en arco de ceja'] },
+          { title:'Smokey para ojos caídos', desc:'Levanta la mirada con la técnica adecuada.', tips:['Difumina hacia arriba','No bajes la sombra','Eleva el rabillo'] },
+          { title:'Smokey para ojos pequeños', desc:'Abre la mirada con colores claros en el centro.', tips:['Claro en el centro','Oscuro en los bordes','Highlight en lagrimal'] }
         ],
         quiz:[
           { q:'¿Qué técnica usa una V invertida en el ojo?', options:['Cut-crease','Smokey','Strobing','Baking'], correct:1 },
@@ -5402,12 +5403,12 @@
         ] },
       { id:13, category:'Ojos', title:'Técnicas de delineado', level:'avanzado', levelName:'Avanzado', duration:'25 min',
         steps:[
-          { title:'Delineado con cinta', desc:'Rabillo perfecto con ayuda de cinta adhesiva.', tips:['Ángulo de 45°','Desde la comisura externa','Hasta la ceja'], timer:25 },
-          { title:'Delineado gráfico', desc:'Delineados creativos para eventos especiales.', tips:['Doble rabillo','Formas geométricas','Colores contrastantes'], timer:35 },
-          { title:'Delineado para ojos caídos', desc:'Levanta el rabillo con la técnica adecuada.', tips:['No sigas la línea natural','Eleva el rabillo','Trazo más grueso en el centro'], timer:30 },
-          { title:'Delineado para ojos redondos', desc:'Alarga la mirada con delineado.', tips:['Línea más gruesa en el centro','Rabillo alargado','Sin exagerar'], timer:25 },
-          { title:'Delineado para ojos almendrados', desc:'Potencia la forma natural.', tips:['Línea fina en el lagrimal','Gruesa en el centro','Rabillo elevado'], timer:25 },
-          { title:'Delineado con diferentes productos', desc:'Lápiz, gel, líquido y polvo.', tips:['Lápiz para difuminar','Gel para precisión','Líquido para intensidad'], timer:30 }
+          { title:'Delineado con cinta', desc:'Rabillo perfecto con ayuda de cinta adhesiva.', tips:['Ángulo de 45°','Desde la comisura externa','Hasta la ceja'] },
+          { title:'Delineado gráfico', desc:'Delineados creativos para eventos especiales.', tips:['Doble rabillo','Formas geométricas','Colores contrastantes'] },
+          { title:'Delineado para ojos caídos', desc:'Levanta el rabillo con la técnica adecuada.', tips:['No sigas la línea natural','Eleva el rabillo','Trazo más grueso en el centro'] },
+          { title:'Delineado para ojos redondos', desc:'Alarga la mirada con delineado.', tips:['Línea más gruesa en el centro','Rabillo alargado','Sin exagerar'] },
+          { title:'Delineado para ojos almendrados', desc:'Potencia la forma natural.', tips:['Línea fina en el lagrimal','Gruesa en el centro','Rabillo elevado'] },
+          { title:'Delineado con diferentes productos', desc:'Lápiz, gel, líquido y polvo.', tips:['Lápiz para difuminar','Gel para precisión','Líquido para intensidad'] }
         ],
         quiz:[
           { q:'¿Qué técnica usa cinta adhesiva para el delineado?', options:['Delineado gráfico','Delineado con cinta','Delineado profesional','Cat Eye'], correct:1 },
@@ -5416,11 +5417,11 @@
         ] },
       { id:14, category:'Ojos', title:'Pestañas y extensiones', level:'avanzado', levelName:'Avanzado', duration:'20 min',
         steps:[
-          { title:'Rizado de pestañas', desc:'Usa el rizador correctamente para máxima curvatura.', tips:['Desde la raíz','Tres posiciones','Sin tirar'], timer:20 },
-          { title:'Aplicación de pestañas postizas', desc:'Coloca pestañas postizas de forma natural.', tips:['Mide la longitud','Aplica pegamento','Espera 30s antes de colocar'], timer:35 },
-          { title:'Máscara de pestañas profesional', desc:'Técnicas para pestañas de impacto.', tips:['Movimiento zigzag','Dos capas','Sin grumos'], timer:25 },
-          { title:'Efecto pestañas de muñeca', desc:'Pestañas largas y separadas.', tips:['Polvo entre capas','Peine de pestañas','Cepillo separador'], timer:25 },
-          { title:'Pestañas inferiores', desc:'Maquilla las pestañas inferiores sin manchar.', tips:['Rizador pequeño','Máscara waterproof','No te pases'], timer:20 },
+          { title:'Rizado de pestañas', desc:'Usa el rizador correctamente para máxima curvatura.', tips:['Desde la raíz','Tres posiciones','Sin tirar'] },
+          { title:'Aplicación de pestañas postizas', desc:'Coloca pestañas postizas de forma natural.', tips:['Mide la longitud','Aplica pegamento','Espera 30s antes de colocar'], timer:30 },
+          { title:'Máscara de pestañas profesional', desc:'Técnicas para pestañas de impacto.', tips:['Movimiento zigzag','Dos capas','Sin grumos'] },
+          { title:'Efecto pestañas de muñeca', desc:'Pestañas largas y separadas.', tips:['Polvo entre capas','Peine de pestañas','Cepillo separador'] },
+          { title:'Pestañas inferiores', desc:'Maquilla las pestañas inferiores sin manchar.', tips:['Rizador pequeño','Máscara waterproof','No te pases'] },
           { title:'Remoción de pestañas postizas', desc:'Retira las pestañas sin dañar las naturales.', tips:['Desmaquillante bifásico','Deja actuar','Retira suavemente'], timer:15 }
         ],
         quiz:[
@@ -5430,12 +5431,12 @@
         ] },
       { id:15, category:'Ocasiones especiales', title:'Maquillaje para fotografía', level:'avanzado', levelName:'Avanzado', duration:'30 min',
         steps:[
-          { title:'Base para flash', desc:'Elige base sin SPF para fotografía con flash.', tips:['Sin SPF','Cobertura media-alta','Acabado natural'], timer:25 },
-          { title:'Contorno fotogénico', desc:'Contorno que funciona en cámara.', tips:['Más intenso que en la vida real','Bien difuminado','Sin líneas duras'], timer:30 },
-          { title:'Ojos para fotografía', desc:'Maquillaje de ojos que se ve en foto.', tips:['Más intenso','Sin brillos excesivos','Bien definido'], timer:30 },
-          { title:'Polvo de luz', desc:'Ilumina estratégicamente para fotografía.', tips:['En puntos altos','Sin exagerar','Bien difuminado'], timer:20 },
-          { title:'Maquillaje para luz natural', desc:'Técnicas para luz diurna.', tips:['Menos intensidad','Tonos cálidos','Acabado luminoso'], timer:25 },
-          { title:'Maquillaje para luz artificial', desc:'Técnicas para luz de estudio.', tips:['Más intensidad','Tonos fríos','Acabado mate'], timer:25 }
+          { title:'Base para flash', desc:'Elige base sin SPF para fotografía con flash.', tips:['Sin SPF','Cobertura media-alta','Acabado natural'] },
+          { title:'Contorno fotogénico', desc:'Contorno que funciona en cámara.', tips:['Más intenso que en la vida real','Bien difuminado','Sin líneas duras'] },
+          { title:'Ojos para fotografía', desc:'Maquillaje de ojos que se ve en foto.', tips:['Más intenso','Sin brillos excesivos','Bien definido'] },
+          { title:'Polvo de luz', desc:'Ilumina estratégicamente para fotografía.', tips:['En puntos altos','Sin exagerar','Bien difuminado'] },
+          { title:'Maquillaje para luz natural', desc:'Técnicas para luz diurna.', tips:['Menos intensidad','Tonos cálidos','Acabado luminoso'] },
+          { title:'Maquillaje para luz artificial', desc:'Técnicas para luz de estudio.', tips:['Más intensidad','Tonos fríos','Acabado mate'] }
         ],
         quiz:[
           { q:'¿Qué debe evitarse en la base para fotografía con flash?', options:['SPF','Hidratante','Primer','Corrector'], correct:0 },
@@ -5444,12 +5445,12 @@
         ] },
       { id:16, category:'Ocasiones especiales', title:'Maquillaje para eventos', level:'avanzado', levelName:'Avanzado', duration:'35 min',
         steps:[
-          { title:'Maquillaje de novia', desc:'Look nupcial de larga duración.', tips:['Base hidratante','Baking en T','Spray fijador en capas','Labial duradero'], timer:40 },
-          { title:'Maquillaje de gala', desc:'Look de alfombra roja.', tips:['Base full coverage','Contorno marcado','Smokey dramático','Labio mate intenso'], timer:40 },
-          { title:'Maquillaje para boda (invitada)', desc:'Look elegante sin opacar a la novia.', tips:['Menos es más','Tonos suaves','Duradero pero natural'], timer:30 },
-          { title:'Maquillaje de fiesta', desc:'Look festivo y duradero.', tips:['Glitter en ojos','Brillitos en pómulos','Labial con brillo'], timer:30 },
-          { title:'Maquillaje de noche', desc:'Look para cenas y eventos nocturnos.', tips:['Tonos cálidos','Iluminación estratégica','Labio potente'], timer:30 },
-          { title:'Retoque de maquillaje', desc:'Cómo retocar el maquillaje durante el evento.', tips:['Pañuelos secantes','Polvo compacto','Spray fijador'], timer:20 }
+          { title:'Maquillaje de novia', desc:'Look nupcial de larga duración.', tips:['Base hidratante','Baking en T','Spray fijador en capas','Labial duradero'] },
+          { title:'Maquillaje de gala', desc:'Look de alfombra roja.', tips:['Base full coverage','Contorno marcado','Smokey dramático','Labio mate intenso'] },
+          { title:'Maquillaje para boda (invitada)', desc:'Look elegante sin opacar a la novia.', tips:['Menos es más','Tonos suaves','Duradero pero natural'] },
+          { title:'Maquillaje de fiesta', desc:'Look festivo y duradero.', tips:['Glitter en ojos','Brillitos en pómulos','Labial con brillo'] },
+          { title:'Maquillaje de noche', desc:'Look para cenas y eventos nocturnos.', tips:['Tonos cálidos','Iluminación estratégica','Labio potente'] },
+          { title:'Retoque de maquillaje', desc:'Cómo retocar el maquillaje durante el evento.', tips:['Pañuelos secantes','Polvo compacto','Spray fijador'] }
         ],
         quiz:[
           { q:'¿Qué técnica es esencial en el maquillaje de novia?', options:['Strobing','Baking','Soap Brows','Overlining'], correct:1 },
@@ -5458,12 +5459,12 @@
         ] },
       { id:17, category:'Técnicas avanzadas', title:'Maquillaje correctivo', level:'avanzado', levelName:'Avanzado', duration:'25 min',
         steps:[
-          { title:'Corrección de asimetrías', desc:'Corrige asimetrías faciales con maquillaje.', tips:['Más producto en el lado más pequeño','Contorno estratégico','Delineado desigual'], timer:30 },
-          { title:'Corrección de ojos caídos', desc:'Levanta la mirada con técnicas de maquillaje.', tips:['Difuminado hacia arriba','Delineado elevado','Cejas arqueadas'], timer:30 },
-          { title:'Corrección de párpados caídos', desc:'Abre el ojo con técnicas específicas.', tips:['Cut-crease','Sombra clara en el centro','Máscara en V'], timer:25 },
-          { title:'Corrección de nariz', desc:'Afina o acorta la nariz con contorno.', tips:['Laterales para afinar','Punta para acortar','Difumina bien'], timer:25 },
-          { title:'Corrección de labios asimétricos', desc:'Equilibra labios desiguales.', tips:['Overlining en el más pequeño','Labial en tonos claros','Perfila con precisión'], timer:20 },
-          { title:'Corrección de frente', desc:'Reduce o aumenta el tamaño de la frente.', tips:['Contorno en la línea del cabello','Highlight en el centro','Difumina bien'], timer:20 }
+          { title:'Corrección de asimetrías', desc:'Corrige asimetrías faciales con maquillaje.', tips:['Más producto en el lado más pequeño','Contorno estratégico','Delineado desigual'] },
+          { title:'Corrección de ojos caídos', desc:'Levanta la mirada con técnicas de maquillaje.', tips:['Difuminado hacia arriba','Delineado elevado','Cejas arqueadas'] },
+          { title:'Corrección de párpados caídos', desc:'Abre el ojo con técnicas específicas.', tips:['Cut-crease','Sombra clara en el centro','Máscara en V'] },
+          { title:'Corrección de nariz', desc:'Afina o acorta la nariz con contorno.', tips:['Laterales para afinar','Punta para acortar','Difumina bien'] },
+          { title:'Corrección de labios asimétricos', desc:'Equilibra labios desiguales.', tips:['Overlining en el más pequeño','Labial en tonos claros','Perfila con precisión'] },
+          { title:'Corrección de frente', desc:'Reduce o aumenta el tamaño de la frente.', tips:['Contorno en la línea del cabello','Highlight en el centro','Difumina bien'] }
         ],
         quiz:[
           { q:'¿Qué técnica ayuda a corregir ojos caídos?', options:['Cut-crease','Smokey hacia abajo','Sombra oscura en todo','Delineado sin rabillo'], correct:0 },
@@ -5472,12 +5473,12 @@
         ] },
       { id:18, category:'Técnicas avanzadas', title:'Maquillaje editorial', level:'experto', levelName:'Experto', duration:'45 min',
         steps:[
-          { title:'Líneas gráficas', desc:'Crea líneas geométricas con delineador.', tips:['Cinta adhesiva para guía','Colores contrastantes','Precisión absoluta'], timer:35 },
-          { title:'Maquillaje con purpurina', desc:'Aplica purpurina de forma profesional.', tips:['Base de purpurina','Aplica con los dedos','Sella con spray'], timer:30 },
-          { title:'Strokes de color', desc:'Toques de color estratégicos.', tips:['Un solo color impactante','En la esquina del ojo','O en la línea de las pestañas'], timer:25 },
-          { title:'Maquillaje monocromático', desc:'Todos los productos del mismo color.', tips:['Ojos, labios y mejillas del mismo color','Variación de intensidades','Efecto cohesivo'], timer:30 },
-          { title:'Maquillaje de impacto', desc:'Look que llama la atención.', tips:['Colores neón','Contorno exagerado','Labios dramáticos'], timer:30 },
-          { title:'Maquillaje inspirado en arte', desc:'Crea arte en el rostro.', tips:['Pinceles finos','Paleta de colores','Creatividad sin límites'], timer:40 }
+          { title:'Líneas gráficas', desc:'Crea líneas geométricas con delineador.', tips:['Cinta adhesiva para guía','Colores contrastantes','Precisión absoluta'] },
+          { title:'Maquillaje con purpurina', desc:'Aplica purpurina de forma profesional.', tips:['Base de purpurina','Aplica con los dedos','Sella con spray'] },
+          { title:'Strokes de color', desc:'Toques de color estratégicos.', tips:['Un solo color impactante','En la esquina del ojo','O en la línea de las pestañas'] },
+          { title:'Maquillaje monocromático', desc:'Todos los productos del mismo color.', tips:['Ojos, labios y mejillas del mismo color','Variación de intensidades','Efecto cohesivo'] },
+          { title:'Maquillaje de impacto', desc:'Look que llama la atención.', tips:['Colores neón','Contorno exagerado','Labios dramáticos'] },
+          { title:'Maquillaje inspirado en arte', desc:'Crea arte en el rostro.', tips:['Pinceles finos','Paleta de colores','Creatividad sin límites'] }
         ],
         quiz:[
           { q:'¿Qué técnica editorial usa líneas geométricas?', options:['Strokes de color','Líneas gráficas','Monocromático','Purpurina'], correct:1 },
@@ -5486,12 +5487,12 @@
         ] },
       { id:19, category:'Técnicas avanzadas', title:'Maquillaje de pasarela', level:'experto', levelName:'Experto', duration:'40 min',
         steps:[
-          { title:'Base de larga duración', desc:'Base que aguanta horas de pasarela.', tips:['Base de alta cobertura','Baking intenso','Spray fijador profesional'], timer:35 },
-          { title:'Ojos dramáticos', desc:'Ojos que se ven desde lejos.', tips:['Colores intensos','Bien difuminados','Pestañas enormes'], timer:35 },
-          { title:'Contorno exagerado', desc:'Contorno que se ve en escenarios grandes.', tips:['Más intenso que lo normal','Bien difuminado','Sin líneas duras'], timer:30 },
-          { title:'Labios de pasarela', desc:'Labios de impacto.', tips:['Colores vibrantes','Bien definidos','Mate o brillo intenso'], timer:25 },
-          { title:'Maquillaje para desfile', desc:'Look completo para pasarela.', tips:['Todos los elementos potentes','Coherencia de estilo','Que dure horas'], timer:35 },
-          { title:'Adaptación a la iluminación', desc:'Maquillaje que funciona bajo luces de pasarela.', tips:['Luces de estudio','Sin SPF','Colores intensos'], timer:25 }
+          { title:'Base de larga duración', desc:'Base que aguanta horas de pasarela.', tips:['Base de alta cobertura','Baking intenso','Spray fijador profesional'] },
+          { title:'Ojos dramáticos', desc:'Ojos que se ven desde lejos.', tips:['Colores intensos','Bien difuminados','Pestañas enormes'] },
+          { title:'Contorno exagerado', desc:'Contorno que se ve en escenarios grandes.', tips:['Más intenso que lo normal','Bien difuminado','Sin líneas duras'] },
+          { title:'Labios de pasarela', desc:'Labios de impacto.', tips:['Colores vibrantes','Bien definidos','Mate o brillo intenso'] },
+          { title:'Maquillaje para desfile', desc:'Look completo para pasarela.', tips:['Todos los elementos potentes','Coherencia de estilo','Que dure horas'] },
+          { title:'Adaptación a la iluminación', desc:'Maquillaje que funciona bajo luces de pasarela.', tips:['Luces de estudio','Sin SPF','Colores intensos'] }
         ],
         quiz:[
           { q:'¿Qué tipo de base se usa en maquillaje de pasarela?', options:['Ligera','Alta cobertura','Con SPF','Tinte'], correct:1 },
@@ -5500,12 +5501,12 @@
         ] },
       { id:20, category:'Técnicas avanzadas', title:'Maquillaje de alta definición (HD)', level:'experto', levelName:'Experto', duration:'35 min',
         steps:[
-          { title:'Base HD', desc:'Base para cámara de alta definición.', tips:['Sin SPF','Cobertura media','Acabado natural'], timer:25 },
-          { title:'Contorno HD', desc:'Contorno que no se ve en cámara.', tips:['Bien difuminado','Sin líneas','Menos es más'], timer:30 },
-          { title:'Ojos HD', desc:'Ojos con efecto natural en cámara.', tips:['Sin brillos excesivos','Bien difuminado','Colores suaves'], timer:30 },
-          { title:'Labios HD', desc:'Labios que se ven naturales en cámara.', tips:['Tonos naturales','Bien hidratados','Sin excesos'], timer:20 },
-          { title:'Acabado HD', desc:'El look final perfecto para cámara.', tips:['Spray fijador','Polvo de luz','Sin brillos'], timer:20 },
-          { title:'Maquillaje para videollamadas', desc:'Look profesional para cámara web.', tips:['Piel uniforme','Ojos abiertos','Labios discretos'], timer:25 }
+          { title:'Base HD', desc:'Base para cámara de alta definición.', tips:['Sin SPF','Cobertura media','Acabado natural'] },
+          { title:'Contorno HD', desc:'Contorno que no se ve en cámara.', tips:['Bien difuminado','Sin líneas','Menos es más'] },
+          { title:'Ojos HD', desc:'Ojos con efecto natural en cámara.', tips:['Sin brillos excesivos','Bien difuminado','Colores suaves'] },
+          { title:'Labios HD', desc:'Labios que se ven naturales en cámara.', tips:['Tonos naturales','Bien hidratados','Sin excesos'] },
+          { title:'Acabado HD', desc:'El look final perfecto para cámara.', tips:['Spray fijador','Polvo de luz','Sin brillos'] },
+          { title:'Maquillaje para videollamadas', desc:'Look profesional para cámara web.', tips:['Piel uniforme','Ojos abiertos','Labios discretos'] }
         ],
         quiz:[
           { q:'¿Qué tipo de base se usa para maquillaje HD?', options:['Mate','Sin SPF','Full coverage','Con brillos'], correct:1 },
@@ -5514,12 +5515,12 @@
         ] },
       { id:21, category:'Técnicas avanzadas', title:'Maquillaje profesional (certificación)', level:'experto', levelName:'Experto', duration:'50 min',
         steps:[
-          { title:'Evaluación de cliente', desc:'Analiza el tipo de piel, subtono y forma de rostro.', tips:['Escala Fitzpatrick','Subtono','Forma de rostro','Preferencias del cliente'], timer:30 },
-          { title:'Preparación profesional', desc:'Prepara la piel como un profesional.', tips:['Limpieza','Hidratación','Prebase','Protección solar'], timer:35 },
-          { title:'Base y corrección profesional', desc:'Maquillaje de base impecable.', tips:['Corrección de color','Base perfecta','Baking estratégico'], timer:40 },
-          { title:'Contorno profesional', desc:'Esculpe el rostro según su forma.', tips:['Técnicas según forma','Difuminado perfecto','Highlight estratégico'], timer:35 },
-          { title:'Ojos y labios profesionales', desc:'Técnicas avanzadas de ojos y labios.', tips:['Según forma de ojo','Técnicas de delineado','Labios perfectos'], timer:40 },
-          { title:'Acabado y fijación profesional', desc:'El look final perfecto.', tips:['Spray fijador','Últimos retoques','Evaluación final'], timer:30 }
+          { title:'Evaluación de cliente', desc:'Analiza el tipo de piel, subtono y forma de rostro.', tips:['Escala Fitzpatrick','Subtono','Forma de rostro','Preferencias del cliente'] },
+          { title:'Preparación profesional', desc:'Prepara la piel como un profesional.', tips:['Limpieza','Hidratación','Prebase','Protección solar'] },
+          { title:'Base y corrección profesional', desc:'Maquillaje de base impecable.', tips:['Corrección de color','Base perfecta','Baking estratégico'] },
+          { title:'Contorno profesional', desc:'Esculpe el rostro según su forma.', tips:['Técnicas según forma','Difuminado perfecto','Highlight estratégico'] },
+          { title:'Ojos y labios profesionales', desc:'Técnicas avanzadas de ojos y labios.', tips:['Según forma de ojo','Técnicas de delineado','Labios perfectos'] },
+          { title:'Acabado y fijación profesional', desc:'El look final perfecto.', tips:['Spray fijador','Últimos retoques','Evaluación final'] }
         ],
         quiz:[
           { q:'¿Qué se debe analizar primero en un cliente?', options:['Base','Tipo de piel','Subtono','Labios'], correct:1 },
@@ -5727,6 +5728,11 @@
 
       document.getElementById('lessonTitle').textContent = `Lección ${lessonId + 1} · ${lesson.title}`;
       document.getElementById('stepCounter').textContent = `1/${lesson.steps.length}`;
+      const durNote = document.getElementById('lessonDurationNote');
+      if (durNote) {
+        const waitLabel = eduWaitTimeLabel(lesson);
+        durNote.textContent = `~${lesson.duration} de aplicación (media orientativa, no exacta)` + (waitLabel !== '0s' ? ` · ~${waitLabel} de espera real` : '');
+      }
 
       document.getElementById('lessonProgress').innerHTML = lesson.steps.map((_, i) =>
         `<div class="step-dot ${i === 0 ? 'active' : ''}" data-step="${i}" onclick="eduGoToStep(${i})">${i + 1}</div>`
@@ -5751,7 +5757,7 @@
           ` : ''}
           ${step.timer ? `
             <div class="timer-display"><span id="timerDisplay_${i}">${String(Math.floor(step.timer/60)).padStart(2,'0')}:${String(step.timer%60).padStart(2,'0')}</span></div>
-            <button class="btn btn-secondary btn-sm" onclick="eduStartTimer(${step.timer}, 'timerDisplay_${i}')">Iniciar temporizador · ${step.timer}s</button>
+            <button class="btn btn-secondary btn-sm" onclick="eduStartTimer(${step.timer}, 'timerDisplay_${i}')">Iniciar temporizador · ${step.timer >= 60 ? Math.round(step.timer/60) + ' min' : step.timer + 's'}</button>
           ` : ''}
           ${techId ? `<button class="btn btn-secondary btn-sm mt-1" onclick="openTechnique('${techId}')">Ver comparación Bien/Mal →</button>` : ''}
         </div>
